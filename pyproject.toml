@@ -1,0 +1,10 @@
+[project]
+name = "lang-migration-intake-analyst"
+version = "0.1.0"
+description = "Evidence-led migration intake recommendations with architect approval"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain==1.7.1",
+    "langchain-openai==1.8.11",
+]
