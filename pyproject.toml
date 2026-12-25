@@ -11,4 +11,5 @@ dependencies = [
     "langgraph-checkpoint-sqlite==3.2.0",
     "langsmith==0.18.3",
     "langfuse==5.3.0",
+    "langextract[openai]==1.7.3",
 ]

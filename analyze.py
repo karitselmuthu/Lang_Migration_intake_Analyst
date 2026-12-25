@@ -9,11 +9,17 @@ from migration_intake.langchain_step import IntakeError, openai_analyst
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze a synthetic migration intake document")
+    parser.add_argument("--extractor", choices=("langchain", "langextract"), default="langchain")
     parser.add_argument("document", type=Path, help="path to a UTF-8 plain-text document")
     args = parser.parse_args()
     try:
         document = args.document.read_text(encoding="utf-8")
-        result = openai_analyst().analyze(document)
+        if args.extractor == "langextract":
+            from migration_intake.langextract_step import openai_langextract_analyst
+            analyst = openai_langextract_analyst()
+        else:
+            analyst = openai_analyst()
+        result = analyst.analyze(document)
     except (OSError, UnicodeError, IntakeError) as exc:
         parser.exit(2, f"Analysis failed: {exc}\n")
     print(json.dumps({

@@ -8,6 +8,7 @@ __pycache__/
 tuning-result.json
 holdback-result.json
 langfuse-result.json
+langextract-result.json
 *.sqlite3
 *.sqlite3-*
 *.hmac

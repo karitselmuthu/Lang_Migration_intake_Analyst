@@ -9,18 +9,24 @@ from migration_intake.workflow import MigrationWorkflow, WorkflowError
 
 
 class LazyAnalyst:
-    def __init__(self):
+    def __init__(self, extractor="langchain"):
         self._analyst = None
+        self.extractor = extractor
 
     def analyze(self, document):
         if self._analyst is None:
-            self._analyst = openai_analyst(trace_langfuse=False)
+            if self.extractor == "langextract":
+                from migration_intake.langextract_step import openai_langextract_analyst
+                self._analyst = openai_langextract_analyst(trace_langfuse=False)
+            else:
+                self._analyst = openai_analyst(trace_langfuse=False)
         return self._analyst.analyze(document)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run local migration intake review")
     parser.add_argument("--state-dir", type=Path, default=Path(".local_state"))
+    parser.add_argument("--extractor", choices=("langchain", "langextract"), default="langchain")
     commands = parser.add_subparsers(dest="command", required=True)
     start = commands.add_parser("start")
     start.add_argument("document", type=Path)
@@ -32,7 +38,7 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        with MigrationWorkflow(args.state_dir, LazyAnalyst()) as workflow:
+        with MigrationWorkflow(args.state_dir, LazyAnalyst(args.extractor)) as workflow:
             if args.command == "start":
                 result = workflow.start(args.document.read_text(encoding="utf-8"))
             elif args.command == "status":
