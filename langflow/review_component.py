@@ -11,6 +11,63 @@ from lfx.io import MessageTextInput, Output
 from lfx.schema.message import Message
 
 
+FACT_FIELDS = ("workload_type", "container_ready", "requires_os_control", "database_engine", "cache_engine")
+
+
+def render_review(result: dict) -> str:
+    """Present the API result in the review order, with source text kept inert."""
+    def safe(value: object) -> str:
+        text = str(value).replace("<", "\\u003c").replace(">", "\\u003e").replace("\n", " ")
+        for character in ("\\", "`", "*", "_", "[", "]", "(", ")", "#", "!", "|"):
+            text = text.replace(character, "\\" + character)
+        return text
+
+    profile = result.get("profile") or {}
+    placement = result.get("placement") or {}
+    pending = result.get("pending") or {}
+    decision = result.get("decision") or {}
+    target = placement.get("target") or decision.get("target")
+    missing = pending.get("required_fields") or placement.get("required_fields") or []
+    missing_lines = [safe(", ".join(missing)) if missing else "None required"]
+    if placement.get("conflicts"):
+        missing_lines.append("Conflicts: " + safe("; ".join(placement["conflicts"])))
+    if pending.get("question"):
+        missing_lines.append("Question: " + safe(pending["question"]))
+    evidence = profile.get("evidence") or {}
+    present = [name for name in FACT_FIELDS if profile.get(name) is not None]
+    evidence_lines = []
+    if not present:
+        evidence_lines.append("No extracted facts")
+    for name in present:
+        source = evidence.get(name)
+        value = profile[name]
+        if source:
+            quote = json.dumps(source.get("quote", ""), ensure_ascii=False)
+            evidence_lines.append(f"- {safe(name)} = {safe(value)}; source: {safe(quote)}")
+        else:
+            evidence_lines.append(f"- {safe(name)} = {safe(value)}; source: none")
+    status_lines = [f"Status: {safe(result.get('status') or 'error')}"]
+    if result.get("run_id"):
+        status_lines.append(f"Run ID: {safe(result['run_id'])}")
+    if result.get("explanation"):
+        status_lines.append(f"Explanation: {safe(result['explanation'])}")
+    if decision:
+        status_lines.append(f"Decision: {safe(decision.get('action', 'recorded'))}")
+        if decision.get("reason") and decision["reason"] != result.get("explanation"):
+            status_lines.append(f"Decision reason: {safe(decision['reason'])}")
+    if result.get("error"):
+        status_lines.append(f"Error: {safe(result['error'])}")
+        status_lines.append("Next step: Check the local API and request, then retry.")
+    sections = [
+        "**Recommendation**\n\n" + f"Target: {safe(target or 'No target yet')}  \nRule: {safe(placement.get('rule_id') or 'None')}",
+        "**Missing information**\n\n" + "  \n".join(missing_lines),
+        "**Evidence**\n\n" + "\n".join(evidence_lines),
+        "**Rejected alternatives**\n\nNot recorded by the coded rule engine.",
+        "**Review status**\n\n" + "  \n".join(status_lines),
+    ]
+    return "\n\n".join(sections)
+
+
 class IntakeReviewComponent(Component):
     display_name = "Migration Intake Review"
     description = "Start, inspect, or resume one local architect review."
@@ -47,11 +104,19 @@ class IntakeReviewComponent(Component):
             with urlopen(request, timeout=120) as response:
                 result = json.load(response)
         except HTTPError as exc:
-            result = {"error": f"Local API returned HTTP {exc.code}"}
+            if exc.code == 401:
+                problem = "Local API authentication failed; check INTAKE_API_KEY in both processes"
+            elif exc.code == 413:
+                problem = "Intake document is too large for the local API"
+            elif exc.code == 404:
+                problem = "Run ID was not found in the local API"
+            elif exc.code == 502:
+                problem = "Model analysis failed in the local API; check the model connection and retry"
+            else:
+                problem = f"Local API rejected the request (HTTP {exc.code})"
+            result = {"error": problem}
         except (URLError, TimeoutError):
             result = {"error": "Local intake API is unavailable"}
         except (ValueError, TypeError, KeyError) as exc:
             result = {"error": str(exc)}
-        # Escape markup in the chat result; untrusted intake text is never rendered as HTML.
-        text = json.dumps(result, ensure_ascii=True, indent=2).replace("<", "\\u003c").replace(">", "\\u003e")
-        return Message(text=text)
+        return Message(text=render_review(result))

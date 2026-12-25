@@ -30,9 +30,12 @@ def main() -> None:
                     [str(ROOT / "langflow/.venv/bin/python"), "-m", "lfx", "run",
                      str(ROOT / "langflow/migration-intake-review.json"), json.dumps(command)],
                     cwd=ROOT, env=env, text=True, capture_output=True, timeout=120, check=False)
-                if result.returncode or '"error"' in result.stdout:
+                if result.returncode:
                     raise AssertionError(f"Langflow run failed: {result.returncode}\n{result.stdout[-1500:]}\n{result.stderr[-1500:]}")
-                return result.stdout
+                payload = json.loads(result.stdout)
+                if not payload.get("success") or "Error:" in payload.get("result", ""):
+                    raise AssertionError(f"Langflow returned an error: {payload}")
+                return payload["result"].replace("\\_", "_")
 
             started = run({"action": "start", "document": "application container ready no OS control"})
             if "waiting_approval" not in started or "AKS" not in started:

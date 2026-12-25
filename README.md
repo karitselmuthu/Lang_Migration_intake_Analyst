@@ -9,15 +9,15 @@
 
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
-## Current build: step 4 complete
+## Current build: Langflow browser run verified; UI acceptance pending
 
-The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. LangSmith tracing, held-back scoring, trace redaction, and failure testing are complete. Langfuse tracing and a live comparison on the same 20 frozen cases are complete. Both runs matched 17 exact profiles, 20 statuses, and 20 targets; the same three field misses remain. The API, Langflow, and LangExtract remain later phases.
+The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, zoom, contrast, and an unfamiliar reviewer’s usability pass remain open. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets, but its saved run is not in this repository and has not been independently verified here.
 
 ## Build order
 
-![Six-phase build order: LangChain, LangGraph, LangSmith, and Langfuse complete; Langflow next and LangExtract planned](docs/migration-intake-build-order.svg)
+![Six-phase build order: first four complete, Langflow browser flow verified with final UI checks pending, LangExtract evaluated and kept optional](docs/migration-intake-build-order.svg)
 
-The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline and the [Langfuse comparison](reports/langsmith-vs-langfuse.md) are recorded. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
+The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline, the [Langfuse comparison](reports/langsmith-vs-langfuse.md), and the [LangExtract decision](reports/langextract-decision.md) are recorded. The local API supplies the Langflow review flow.
 
 ## Workflow diagram
 
@@ -102,13 +102,13 @@ uv run --locked --env-file .env python workflow_cli.py respond RUN_ID '{"action"
 
 Use the `run_id` returned by `start`. The status output includes the current recommendation and a `pending` prompt when it is waiting. A missing or conflicting profile can request clarification up to three times. The architect can approve, override with a target and reason, or ask for more information. A second resume after a final decision returns the same saved decision. The workflow does not create Azure resources. Starting or clarifying a run invokes the configured OpenAI model; reading status or approving a ready run does not require an API key.
 
-## Planned phases and limits
+## Remaining checks and limits
 
 1. Save and independently verify the live LangChain tuning report with the pinned model.
-2. Authenticated local API and Langflow review flow in a separate pinned environment.
-3. LangExtract replacement of extraction only, followed by the same evaluation.
+2. Verify Langflow keyboard-only approval, contrast, 200% zoom, and usability with an unfamiliar reviewer.
+3. Complete dependency security checks in both pinned environments.
 
-OpenAI is the chosen provider. The approval screen proposal is Langflow first. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan, branch coverage measurement, or interface test is claimed at this stage.
+OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan or branch coverage measurement is claimed at this stage. API contract and Langflow runtime checks have run; the browser UI checks above remain open.
 
 ## LangSmith held-back evaluation
 
@@ -146,3 +146,11 @@ uv run --locked --env-file .env python evaluate_langfuse.py --output langfuse-re
 ```
 
 The local result is ignored by Git. The command authenticates with Langfuse before making any OpenAI calls and may incur API charges. The tracked report above records the completed run.
+
+## Local API and Langflow review
+
+The authenticated localhost API can start a run, read its saved status, and resume clarification or architect approval. The [Langflow setup and verification guide](docs/langflow-review.md) covers the separate pinned 1.14.1 environment and the [exported review flow](langflow/migration-intake-review.json). The flow calls only the local API; it does not select a target. A disposable runtime smoke test completed start → status → approve, the export passed `lfx validate`, and an authenticated browser run completed synthetic clarification and approval. Keyboard, zoom, contrast, and usability checks remain open.
+
+## LangExtract held-back evaluation
+
+The optional LangExtract 1.7.3 adapter changes extraction only. It reuses the fixed schema, coded rules, explanation, model snapshot, and frozen dataset. The [saved 20-case run](reports/holdback-langextract-2026-12-25.json) scored 18 valid profiles, 15 exact profiles, 17 matching statuses, and 17 matching targets. The [miss review and decision](reports/langextract-decision.md) records all five non-exact cases and why LangChain remains the default extractor. Use `--extractor langextract` to try the adapter; the evaluation command and limits are in that report.

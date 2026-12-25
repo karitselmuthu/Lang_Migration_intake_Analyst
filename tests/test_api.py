@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from migration_intake.api import create_server
+from migration_intake.langchain_step import IntakeError
 from test_workflow import FakeAnalyst
 
 
@@ -77,6 +78,30 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.request("POST", "/runs", b"{}", content_type="text/plain")[0], 415)
         self.assertEqual(self.request("GET", "/runs/../../etc/passwd")[0], 404)
         self.assertEqual(self.request("POST", "/runs/../resume", {"response": {}})[0], 404)
+
+    def test_model_failure_returns_a_clear_response(self):
+        class FailingAnalyst:
+            def analyze(self, _document):
+                raise IntakeError("simulated model timeout")
+
+        server = create_server("127.0.0.1", 0, Path(self.temp.name) / "failed-state",
+                               KEY, FailingAnalyst)
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            connection = http.client.HTTPConnection("127.0.0.1", server.server_port)
+            body = json.dumps({"document": "synthetic application"}).encode()
+            connection.request("POST", "/runs", body=body,
+                               headers={"Authorization": "Bearer " + KEY,
+                                        "Content-Type": "application/json"})
+            response = connection.getresponse()
+            self.assertEqual(response.status, 502)
+            self.assertIn("model analysis failed", json.loads(response.read())["error"])
+            connection.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            worker.join()
 
     def test_model_failure_returns_json_and_server_recovers(self):
         with patch.object(FakeAnalyst, "analyze", side_effect=RuntimeError("private detail")):

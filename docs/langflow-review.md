@@ -22,15 +22,14 @@ The API rejects missing or wrong keys, invalid JSON, wrong content types, oversi
 
 ## Start Langflow and import the review flow
 
-Langflow dependencies are isolated in `langflow/pyproject.toml` and `langflow/uv.lock`; they do not change the analyst's core environment. Install and start a sign-in-required local instance:
+Langflow dependencies are isolated in `langflow/pyproject.toml` and `langflow/uv.lock`; they do not change the analyst's core environment. Set `LANGFLOW_SUPERUSER=architect` and a strong `LANGFLOW_SUPERUSER_PASSWORD` in the ignored `.env`. Langflow requires the password at server startup when automatic login is disabled, including after a user has been created with `langflow superuser`. Install and start a sign-in-required local instance:
 
 ```bash
 uv sync --project langflow --locked
-LANGFLOW_AUTO_LOGIN=false LANGFLOW_ENABLE_SIGNUP=false LANGFLOW_CONFIG_DIR=.local_langflow uv run --project langflow --locked langflow superuser --username architect
-LANGFLOW_AUTO_LOGIN=false LANGFLOW_ENABLE_SIGNUP=false LANGFLOW_CONFIG_DIR=.local_langflow uv run --project langflow --locked --env-file .env langflow run --host 127.0.0.1 --port 7860
+LANGFLOW_AUTO_LOGIN=false LANGFLOW_ENABLE_SIGNUP=false LANGFLOW_ENABLE_SUPERUSER_CLI=false LANGFLOW_CONFIG_DIR=.local_langflow uv run --project langflow --locked --env-file .env langflow run --host 127.0.0.1 --port 7860
 ```
 
-The `superuser` command prompts for a password during first setup. Use a password you choose; no password or intake API key is stored in the exported flow. Open `http://127.0.0.1:7860`, sign in, and import `langflow/migration-intake-review.json` via **Upload a flow**. The flow's Chat Input accepts one JSON command at a time:
+No password or intake API key is stored in the exported flow. Open `http://127.0.0.1:7860`, sign in as `architect` with the password from your local `.env`, and import `langflow/migration-intake-review.json` via **Upload a flow**. The flow's Chat Input accepts one JSON command at a time. [Langflow's authentication guide](https://docs.langflow.org/configuration-authentication/) explains the required password setting.
 
 ```json
 {"action":"start","document":"Invoice API. Linux containers are already deployed. No host OS access is required."}
@@ -44,10 +43,11 @@ Copy the `run_id` returned by `start`. `pending.kind` identifies whether to subm
 
 ## Verification and limits
 
-The export was generated from Langflow 1.14.1's node template builder, passed `lfx validate`, and completed a disposable `lfx run` sequence through the local API: start → status → approve. API tests cover missing/wrong keys, malformed/wrong-type/oversized inputs, path rejection, clarification, approval, override, and restart recovery. Actual Langflow browser import, sign-in, keyboard operation, and zoom were not independently verified in this branch; those need a manual UI pass before claiming the project description's full UI acceptance.
+The export was generated from Langflow 1.14.1's node template builder, passed `lfx validate`, and completed a disposable `lfx run` sequence through the local API: start → status → approve. API tests cover missing/wrong keys, malformed/wrong-type/oversized inputs, path rejection, clarification, approval, override, and restart recovery. A local Playwright browser check verified sign-in, importing the exported flow, and a live synthetic start → clarification → approval run. The review output shows recommendation, missing information, evidence, rejected alternatives, and status in that order. A formatting test checks that source HTML and Markdown stay inert. Keyboard-only approval, 200% zoom, contrast, and an unfamiliar reviewer's usability pass still need verification before claiming full UI acceptance.
 
 ```bash
 uv run --locked python -m unittest discover -s tests -v
 uv run --locked python langflow/smoke_test.py
 uv run --project langflow --locked lfx validate langflow/migration-intake-review.json
+uv run --project langflow --locked python langflow/test_review_component.py
 ```

@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from typing import Callable
 
-from .langchain_step import MAX_DOCUMENT_CHARS
+from .langchain_step import IntakeError, MAX_DOCUMENT_CHARS
 from .workflow import MigrationWorkflow, WorkflowError
 
 MAX_BODY_BYTES = 65536
@@ -113,6 +113,9 @@ def make_handler(state_dir: Path, api_key: str, analyst_factory: Callable):
                               else workflow.resume(route.group(1), data["response"]))
             except WorkflowError as exc:
                 self._send(404 if str(exc) == "unknown run" else 400, {"error": str(exc)})
+                return
+            except IntakeError:
+                self._send(502, {"error": "model analysis failed; check the model connection and retry"})
                 return
             except Exception:
                 self._send(503, {"error": "workflow unavailable"})
