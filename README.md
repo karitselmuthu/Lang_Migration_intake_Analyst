@@ -1,5 +1,12 @@
 # Migration Intake Analyst
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
+[![LangChain 1.7.1](https://img.shields.io/badge/LangChain-1.7.1-1C3C3C.svg)](https://python.langchain.com/)
+[![LangGraph 1.3.6](https://img.shields.io/badge/LangGraph-1.3.6-3B82F6.svg)](https://langchain-ai.github.io/langgraph/)
+[![LangSmith 0.18.3](https://img.shields.io/badge/LangSmith-0.18.3-EF4444.svg)](https://smith.lang.langchain.com/)
+[![Langfuse 5.3.0](https://img.shields.io/badge/Langfuse-5.3.0-8B5CF6.svg)](https://langfuse.com/)
+
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
 ## Current build: step 4 complete
