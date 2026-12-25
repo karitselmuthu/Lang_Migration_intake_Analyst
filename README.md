@@ -6,6 +6,12 @@ An evidence-led, local migration intake assistant. The intended workflow extract
 
 The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow now persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved report is not in this repository, so that result has not been independently verified here. LangSmith, Langfuse, the API, Langflow, and LangExtract remain later phases.
 
+## Workflow diagram
+
+![Migration intake review lifecycle: submitted document, evidence-backed profile, coded placement rules, clarification and approval waits, and recorded or failed outcomes](docs/migration-intake-lifecycle.svg)
+
+The diagram shows the implemented step 2 path. LangGraph checkpoints both waits in SQLite; the model extracts and explains facts, while coded rules choose the target. The [editable HTML diagram](docs/migration-intake-lifecycle.html) uses the diagram-design skill's default style. The README SVG uses system font fallbacks for portable rendering.
+
 ## Rules
 
 | Facts | Outcome |
