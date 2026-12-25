@@ -2,15 +2,15 @@
 
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
-## Current build: step 3 evaluation review
+## Current build: step 3 complete
 
-The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. A LangSmith held-back run is complete and its three fact-field misses are under review. Langfuse, the API, Langflow, and LangExtract remain later phases.
+The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. LangSmith tracing, held-back scoring, trace redaction, and failure testing are complete. The three fact-field misses are recorded in the baseline. Langfuse, the API, Langflow, and LangExtract remain later phases.
 
 ## Build order
 
-![Six-phase build order: LangChain and LangGraph built, LangSmith evaluation under review, then Langfuse, Langflow, and LangExtract planned](docs/migration-intake-build-order.svg)
+![Six-phase build order: LangChain, LangGraph, and LangSmith complete; Langfuse next; Langflow and LangExtract planned](docs/migration-intake-build-order.svg)
 
-The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith evaluation has run; its field misses need review. Langfuse then traces the same runs for comparison. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
+The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline is recorded; Langfuse is next and will trace the same runs for comparison. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
 
 ## Workflow diagram
 
@@ -93,10 +93,9 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 ## Planned phases and limits
 
 1. Save and independently verify the live LangChain tuning report with the pinned model.
-2. Review the three LangSmith fact-field misses and the reference labels without tuning on the held-back set.
-3. Langfuse tracing of the same runs and a written comparison.
-4. Authenticated local API and Langflow review flow in a separate pinned environment.
-5. LangExtract replacement of extraction only, followed by the same evaluation.
+2. Langfuse tracing of the same runs and a written comparison.
+3. Authenticated local API and Langflow review flow in a separate pinned environment.
+4. LangExtract replacement of extraction only, followed by the same evaluation.
 
 OpenAI is the chosen provider. The approval screen proposal is Langflow first. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan, branch coverage measurement, or interface test is claimed at this stage.
 
@@ -113,7 +112,9 @@ The [saved run report](reports/holdback-langsmith-2026-12-25.json) records the f
 | Status | 20 | 20 |
 | Target, including expected no-target cases | 20 | 20 |
 
-Nine cases expected a placement target; eleven expected no target. H07 missed `container_ready` (`true` expected, `null` extracted); H09 missed `workload_type` (`application` expected, `null` extracted); H18 classified `workload_type` as `database` instead of `application` while still returning the expected conflict status. H07's reference label should be reviewed against the strict rule that container images alone do not establish deployability. No prompt or rule was changed after viewing these held-back cases.
+Nine cases expected a placement target; eleven expected no target. H07 missed `container_ready` (`true` expected, `null` extracted); H09 missed `workload_type` (`application` expected, `null` extracted); H18 classified `workload_type` as `database` instead of `application` while still returning the expected conflict status. The [baseline and miss review](reports/langsmith-baseline.md) records the per-field counts, the H07 reference ambiguity, and the acceptance mark for later steps. No prompt, rule, or frozen label was changed after viewing these held-back cases.
+
+Application traces now hide inputs, outputs, and metadata before upload and redact free-text trace errors. A local payload test and a remote synthetic smoke trace found no fake name, email, or key markers in the stored trace. An outage test confirmed that analysis and architect approval still complete when LangSmith writes fail. Trace structure and timing remain available; raw intake text and model responses are intentionally absent from future application traces. This does not redact the separate frozen synthetic dataset uploaded for evaluation.
 
 ```bash
 uv run --env-file .env python evaluate_holdback.py --output holdback-result.json

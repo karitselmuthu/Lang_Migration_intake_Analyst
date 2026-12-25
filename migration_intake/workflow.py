@@ -20,6 +20,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from .langchain_step import AnalystResult, MAX_DOCUMENT_CHARS
+from .tracing import private_trace_scope
 
 MAX_CLARIFICATIONS = 3
 TARGETS = frozenset(("AKS", "VM", "Azure SQL", "PostgreSQL", "Azure Redis"))
@@ -298,8 +299,9 @@ class MigrationWorkflow:
             self.conn.execute("INSERT INTO runs (run_id, status) VALUES (?, 'running')", (run_id,))
             self.conn.commit()
             try:
-                self.graph.invoke({"run_id": run_id, "document": document, "clarification_count": 0},
-                                  config=self._config(run_id))
+                with private_trace_scope():
+                    self.graph.invoke({"run_id": run_id, "document": document, "clarification_count": 0},
+                                      config=self._config(run_id))
                 status = self._pending_status(run_id)
                 self.conn.execute("UPDATE runs SET status = ? WHERE run_id = ?", (status, run_id))
             except Exception as exc:
@@ -359,7 +361,8 @@ class MigrationWorkflow:
             self.conn.execute("UPDATE runs SET status = 'running' WHERE run_id = ?", (run_id,))
             self.conn.commit()
             try:
-                self.graph.invoke(Command(resume=response), config=self._config(run_id))
+                with private_trace_scope():
+                    self.graph.invoke(Command(resume=response), config=self._config(run_id))
                 self.conn.execute("UPDATE runs SET status = ? WHERE run_id = ?",
                                   (self._pending_status(run_id), run_id))
             except Exception as exc:

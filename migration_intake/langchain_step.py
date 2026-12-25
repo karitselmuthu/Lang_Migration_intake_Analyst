@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .placement import Placement, recommend
 from .schema import FACT_FIELDS, Evidence, WorkloadProfile
+from .tracing import private_trace_scope
 
 MODEL_ID = "gpt-5.4-mini-2026-03-17"
 MAX_DOCUMENT_CHARS = 50_000
@@ -80,6 +81,10 @@ class IntakeAnalyst:
         self.max_attempts = max_attempts
 
     def analyze(self, document: str) -> AnalystResult:
+        with private_trace_scope():
+            return self._analyze(document)
+
+    def _analyze(self, document: str) -> AnalystResult:
         if not isinstance(document, str) or not document.strip():
             raise IntakeError("intake document is empty")
         if len(document) > MAX_DOCUMENT_CHARS:
