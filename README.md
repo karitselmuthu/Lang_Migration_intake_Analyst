@@ -2,15 +2,15 @@
 
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
-## Current build: step 4 in progress
+## Current build: step 4 complete
 
-The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. LangSmith tracing, held-back scoring, trace redaction, and failure testing are complete. The three fact-field misses are recorded in the baseline. Langfuse tracing and local-dataset evaluation code are in place; the live comparison needs Langfuse Cloud credentials. The API, Langflow, and LangExtract remain later phases.
+The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. LangSmith tracing, held-back scoring, trace redaction, and failure testing are complete. Langfuse tracing and a live comparison on the same 20 frozen cases are complete. Both runs matched 17 exact profiles, 20 statuses, and 20 targets; the same three field misses remain. The API, Langflow, and LangExtract remain later phases.
 
 ## Build order
 
-![Six-phase build order: LangChain, LangGraph, and LangSmith complete; Langfuse in progress; Langflow and LangExtract planned](docs/migration-intake-build-order.svg)
+![Six-phase build order: LangChain, LangGraph, LangSmith, and Langfuse complete; Langflow next and LangExtract planned](docs/migration-intake-build-order.svg)
 
-The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline is recorded; Langfuse is being added for the same held-back documents. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
+The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline and the [Langfuse comparison](reports/langsmith-vs-langfuse.md) are recorded. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
 
 ## Workflow diagram
 
@@ -92,9 +92,8 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 ## Planned phases and limits
 
 1. Save and independently verify the live LangChain tuning report with the pinned model.
-2. Langfuse tracing of the same runs and a written comparison.
-3. Authenticated local API and Langflow review flow in a separate pinned environment.
-4. LangExtract replacement of extraction only, followed by the same evaluation.
+2. Authenticated local API and Langflow review flow in a separate pinned environment.
+3. LangExtract replacement of extraction only, followed by the same evaluation.
 
 OpenAI is the chosen provider. The approval screen proposal is Langflow first. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan, branch coverage measurement, or interface test is claimed at this stage.
 
@@ -121,9 +120,11 @@ uv run --env-file .env python evaluate_holdback.py --output holdback-result.json
 
 The ignored `.env` file needs nonempty `OPENAI_API_KEY` and `LANGSMITH_API_KEY` entries, `LANGSMITH_TRACING=true`, and the endpoint for the key's region. The local `holdback-result.json` is ignored by Git; the saved run report above is tracked. This command makes live OpenAI and LangSmith API calls and may incur charges.
 
-## Langfuse comparison in progress
+## Langfuse held-back comparison
 
-Langfuse 5.3.0 is pinned in the core environment. The analyst's LangChain calls and the LangGraph workflow use a Langfuse callback when credentials are configured. A client-side OpenTelemetry mask removes free-text trace attributes before export while preserving experiment IDs, model names, and token and cost fields. A callback failure does not stop the approval workflow. The Langfuse experiment loads the same hash-checked `data/holdback.jsonl` file as LangSmith and uses the same deterministic scoring functions. It does not change the model, prompts, rules, or frozen answers. A second live model run can differ from the first; its per-case misses will be compared with the saved LangSmith baseline.
+Langfuse 5.3.0 is pinned in the core environment. The analyst's LangChain calls and the LangGraph workflow use a Langfuse callback when credentials are configured. A client-side OpenTelemetry mask removes free-text trace attributes before export while preserving experiment IDs, model names, and token and cost fields. A callback failure does not stop the approval workflow. The Langfuse experiment loads the same hash-checked `data/holdback.jsonl` file as LangSmith and uses the same deterministic scoring functions. It did not change the model, prompts, rules, or frozen answers.
+
+The [saved Langfuse run](reports/holdback-langfuse-2026-12-25.json) returned 20 valid profiles, 17 exact fact profiles, 20 matching statuses, and 20 matching targets. H07, H09, and H18 had the same field misses as LangSmith. The [written comparison](reports/langsmith-vs-langfuse.md) covers setup, trace detail, evaluation, cost visibility, and data control. LangSmith remains the primary held-back evaluation record for the next phase; the Langfuse integration remains available.
 
 Add `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and your project's regional `LANGFUSE_BASE_URL` to the ignored `.env` file. `LANGFUSE_HOST` is accepted as an alias. The checked-in [environment example](.env.example) contains names only. Then run:
 
@@ -131,4 +132,4 @@ Add `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and your project's regional `L
 uv run --locked --env-file .env python evaluate_langfuse.py --output langfuse-result.json
 ```
 
-The local result is ignored by Git. The command authenticates with Langfuse before making any OpenAI calls and may incur API charges. The live Langfuse comparison has not run because these credentials are not configured in this workspace.
+The local result is ignored by Git. The command authenticates with Langfuse before making any OpenAI calls and may incur API charges. The tracked report above records the completed run.

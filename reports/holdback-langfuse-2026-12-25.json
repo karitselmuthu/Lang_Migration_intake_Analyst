@@ -1,0 +1,251 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "dataset": "data/holdback.jsonl@972f67521a1d",
+  "dataset_sha256": "972f67521a1d8560b71ae28bf8e47fdae9ce7d9cd2ac77cecdd4135e6454c0a9",
+  "experiment": "langfuse-gpt-5.4-mini-2026-03-17-972f67521a1d",
+  "experiment_url": "https://us.cloud.langfuse.com/project/cmy2y3rm503nqad0myb0gaga4/experiments/results?baseline=d40d6384acf52182",
+  "cases": 20,
+  "valid_profiles": 20,
+  "exact_fields": 17,
+  "status_matches": 20,
+  "target_matches": 20,
+  "results": [
+    {
+      "id": "H01",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS",
+      "error": null,
+      "trace_id": "bfa2275a89ec768fdf5008304b444757"
+    },
+    {
+      "id": "H02",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS",
+      "error": null,
+      "trace_id": "46291eea7486cacff55befdd7096cc2b"
+    },
+    {
+      "id": "H03",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null,
+      "trace_id": "3ec104420f89cd9c73268859db40206f"
+    },
+    {
+      "id": "H04",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null,
+      "trace_id": "d3296391b0ccd09afb06764a68831378"
+    },
+    {
+      "id": "H05",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null,
+      "trace_id": "d3835e321d6281ed6611f4f1b3cbc612"
+    },
+    {
+      "id": "H06",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null,
+      "trace_id": "c5382cc5d2d67fdaabcbdb64aebffe22"
+    },
+    {
+      "id": "H07",
+      "valid_profile": true,
+      "field_misses": {
+        "container_ready": {
+          "expected": true,
+          "actual": null
+        }
+      },
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "23320e1a62ed5ec76e15d9b480db7bb9"
+    },
+    {
+      "id": "H08",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "602125afbac22ac32bc0ebe15c4c7fb8"
+    },
+    {
+      "id": "H09",
+      "valid_profile": true,
+      "field_misses": {
+        "workload_type": {
+          "expected": "application",
+          "actual": null
+        }
+      },
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "1391fa19c359f6a94f9ce6b4faa75500"
+    },
+    {
+      "id": "H10",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure SQL",
+      "actual_target": "Azure SQL",
+      "error": null,
+      "trace_id": "413dc688859eb05d0eebfa080600b3f7"
+    },
+    {
+      "id": "H11",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "PostgreSQL",
+      "actual_target": "PostgreSQL",
+      "error": null,
+      "trace_id": "952b3e95a3e94d8632358d77bea46e8a"
+    },
+    {
+      "id": "H12",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "967822f688df30db68ca308c5ce4770a"
+    },
+    {
+      "id": "H13",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "100a617cd6259411fd643a37fd9c83e5"
+    },
+    {
+      "id": "H14",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure Redis",
+      "actual_target": "Azure Redis",
+      "error": null,
+      "trace_id": "24c549d0d327791df6a19c1ec094f6d5"
+    },
+    {
+      "id": "H15",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "827b4769f768fd86edd61d70772cd37b"
+    },
+    {
+      "id": "H16",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "0a130bd9fa1bb671e9043555bb420e73"
+    },
+    {
+      "id": "H17",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "4606682a5694a662e07a7a0b63937494"
+    },
+    {
+      "id": "H18",
+      "valid_profile": true,
+      "field_misses": {
+        "workload_type": {
+          "expected": "application",
+          "actual": "database"
+        }
+      },
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "44d97ec0c7508d8e739798c4f9a661c4"
+    },
+    {
+      "id": "H19",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "ad692ecb726b6dfa14502f03815c6630"
+    },
+    {
+      "id": "H20",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null,
+      "trace_id": "8f1356daae7459819a9317617bd6e50f"
+    }
+  ],
+  "provider": "langfuse",
+  "experiment_id": "d40d6384acf52182"
+}
