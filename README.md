@@ -2,9 +2,9 @@
 
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
-## Current build: step 1 in progress
+## Current build: step 2
 
-The deterministic foundation is implemented. It has a strict profile schema, placement rules, ten tuning documents, and twenty held-back documents with fixed expected profiles and outcomes. The LangChain extraction and explanation pipeline is implemented and covered by fake-model tests. The live ten-document exit check remains pending because the OpenAI key is not configured in this environment. Later phases from the project description are not implemented yet. No approval or decision recording exists yet.
+The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow now persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved report is not in this repository, so that result has not been independently verified here. LangSmith, Langfuse, the API, Langflow, and LangExtract remain later phases.
 
 ## Rules
 
@@ -19,7 +19,7 @@ The deterministic foundation is implemented. It has a strict profile schema, pla
 | Facts from incompatible workload categories | Conflict; ask for clarification |
 | Other database or cache engine | Unsupported; no target |
 
-Host OS control takes priority over container readiness. A value of `null` means unknown, not false. Each recommendation includes a rule ID. The model in later phases may extract and explain facts, but it must never select a target.
+Host OS control takes priority over container readiness. A value of `null` means unknown, not false. Each recommendation includes a rule ID. The model extracts and explains facts, but it never selects a target.
 
 ## Profile schema
 
@@ -63,13 +63,27 @@ uv run python evaluate_tuning.py --output tuning-result.json
 
 `evaluate_tuning.py` reads only the ten tuning cases. It reports valid-profile counts, field differences, and target differences. Running it makes live API calls and may incur charges. The key is read from the process environment and is never written to the report.
 
+## Durable approval workflow
+
+Each command below opens the same local SQLite state directory and closes it after the command. File permissions block other OS users from reading the directory, database, signing key, and integrity signature. Changed database bytes are rejected on reopen. Only one process may open the state directory at a time. The signature detects accidental edits; it is not a defense against an attacker running as the same user.
+
+```bash
+uv run python workflow_cli.py start intake.txt
+uv run python workflow_cli.py status RUN_ID
+uv run python workflow_cli.py respond RUN_ID '{"information":"Engine: PostgreSQL"}'
+uv run python workflow_cli.py respond RUN_ID '{"action":"approve"}'
+uv run python workflow_cli.py respond RUN_ID '{"action":"override","target":"VM","reason":"Vendor support requires it"}'
+uv run python workflow_cli.py respond RUN_ID '{"action":"request_information","question":"Who owns the service?"}'
+```
+
+Use the `run_id` returned by `start`. The status output includes the current recommendation and a `pending` prompt when it is waiting. A missing or conflicting profile can request clarification up to three times. The architect can approve, override with a target and reason, or ask for more information. A second resume after a final decision returns the same saved decision. The workflow does not create Azure resources. Starting or clarifying a run invokes the configured OpenAI model; reading status or approving a ready run does not require an API key.
+
 ## Planned phases and limits
 
-1. Complete the live LangChain tuning check with the pinned model.
-2. LangGraph clarification, durable approval pause, and decision recording.
-3. LangSmith evaluation against the held-back cases.
-4. Langfuse tracing of the same runs and a written comparison.
-5. Authenticated local API and Langflow review flow in a separate pinned environment.
-6. LangExtract replacement of extraction only, followed by the same evaluation.
+1. Save and independently verify the live LangChain tuning report with the pinned model.
+2. LangSmith evaluation against the held-back cases.
+3. Langfuse tracing of the same runs and a written comparison.
+4. Authenticated local API and Langflow review flow in a separate pinned environment.
+5. LangExtract replacement of extraction only, followed by the same evaluation.
 
-OpenAI is the chosen provider. The approval screen proposal is Langflow first. No live model accuracy, security scan, branch coverage measurement, or interface test is claimed at this stage. Synthetic documents cannot establish performance on real client documents.
+OpenAI is the chosen provider. The approval screen proposal is Langflow first. No independently verified live model accuracy, dependency security scan, branch coverage measurement, or interface test is claimed at this stage. Synthetic documents cannot establish performance on real client documents.
