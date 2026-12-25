@@ -2,15 +2,15 @@
 
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
-## Current build: step 3 complete
+## Current build: step 4 in progress
 
-The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. LangSmith tracing, held-back scoring, trace redaction, and failure testing are complete. The three fact-field misses are recorded in the baseline. Langfuse, the API, Langflow, and LangExtract remain later phases.
+The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. LangSmith tracing, held-back scoring, trace redaction, and failure testing are complete. The three fact-field misses are recorded in the baseline. Langfuse tracing and local-dataset evaluation code are in place; the live comparison needs Langfuse Cloud credentials. The API, Langflow, and LangExtract remain later phases.
 
 ## Build order
 
-![Six-phase build order: LangChain, LangGraph, and LangSmith complete; Langfuse next; Langflow and LangExtract planned](docs/migration-intake-build-order.svg)
+![Six-phase build order: LangChain, LangGraph, and LangSmith complete; Langfuse in progress; Langflow and LangExtract planned](docs/migration-intake-build-order.svg)
 
-The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline is recorded; Langfuse is next and will trace the same runs for comparison. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
+The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline is recorded; Langfuse is being added for the same held-back documents. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
 
 ## Workflow diagram
 
@@ -65,12 +65,11 @@ The datasets are `data/tuning.jsonl` and `data/holdback.jsonl`. `data/manifest.j
 
 ## LangChain extraction
 
-The configured model snapshot is `gpt-5.4-mini-2026-03-17` for both extraction and explanation. Set `OPENAI_API_KEY` in your shell or PyCharm run configuration; do not commit it to the repository. The extractor must return the fixed fact schema with source quotes for every present fact. The app checks that each quote occurs in the document before applying rules. The explainer receives the coded target and may cite only extracted evidence. A contradictory target in its explanation is rejected. These checks limit, but cannot fully eliminate, prompt injection and fact misinterpretation.
+The configured model snapshot is `gpt-5.4-mini-2026-03-17` for both extraction and explanation. Set `OPENAI_API_KEY` in the ignored `.env` file, your shell, or PyCharm run configuration; do not commit it to the repository. The extractor must return the fixed fact schema with source quotes for every present fact. The app checks that each quote occurs in the document before applying rules. The explainer receives the coded target and may cite only extracted evidence. A contradictory target in its explanation is rejected. These checks limit, but cannot fully eliminate, prompt injection and fact misinterpretation.
 
 ```bash
-export OPENAI_API_KEY='your-key-here'
-uv run python analyze.py intake.txt
-uv run python evaluate_tuning.py --output tuning-result.json
+uv run --locked --env-file .env python analyze.py intake.txt
+uv run --locked --env-file .env python evaluate_tuning.py --output tuning-result.json
 ```
 
 `evaluate_tuning.py` reads only the ten tuning cases. It reports valid-profile counts, field differences, and target differences. Running it makes live API calls and may incur charges. The key is read from the process environment and is never written to the report.
@@ -80,12 +79,12 @@ uv run python evaluate_tuning.py --output tuning-result.json
 Each command below opens the same local SQLite state directory and closes it after the command. File permissions block other OS users from reading the directory, database, signing key, and integrity signature. Changed database bytes are rejected on reopen. Only one process may open the state directory at a time. The signature detects accidental edits; it is not a defense against an attacker running as the same user.
 
 ```bash
-uv run python workflow_cli.py start intake.txt
-uv run python workflow_cli.py status RUN_ID
-uv run python workflow_cli.py respond RUN_ID '{"information":"Engine: PostgreSQL"}'
-uv run python workflow_cli.py respond RUN_ID '{"action":"approve"}'
-uv run python workflow_cli.py respond RUN_ID '{"action":"override","target":"VM","reason":"Vendor support requires it"}'
-uv run python workflow_cli.py respond RUN_ID '{"action":"request_information","question":"Who owns the service?"}'
+uv run --locked --env-file .env python workflow_cli.py start intake.txt
+uv run --locked --env-file .env python workflow_cli.py status RUN_ID
+uv run --locked --env-file .env python workflow_cli.py respond RUN_ID '{"information":"Engine: PostgreSQL"}'
+uv run --locked --env-file .env python workflow_cli.py respond RUN_ID '{"action":"approve"}'
+uv run --locked --env-file .env python workflow_cli.py respond RUN_ID '{"action":"override","target":"VM","reason":"Vendor support requires it"}'
+uv run --locked --env-file .env python workflow_cli.py respond RUN_ID '{"action":"request_information","question":"Who owns the service?"}'
 ```
 
 Use the `run_id` returned by `start`. The status output includes the current recommendation and a `pending` prompt when it is waiting. A missing or conflicting profile can request clarification up to three times. The architect can approve, override with a target and reason, or ask for more information. A second resume after a final decision returns the same saved decision. The workflow does not create Azure resources. Starting or clarifying a run invokes the configured OpenAI model; reading status or approving a ready run does not require an API key.
@@ -121,3 +120,15 @@ uv run --env-file .env python evaluate_holdback.py --output holdback-result.json
 ```
 
 The ignored `.env` file needs nonempty `OPENAI_API_KEY` and `LANGSMITH_API_KEY` entries, `LANGSMITH_TRACING=true`, and the endpoint for the key's region. The local `holdback-result.json` is ignored by Git; the saved run report above is tracked. This command makes live OpenAI and LangSmith API calls and may incur charges.
+
+## Langfuse comparison in progress
+
+Langfuse 5.3.0 is pinned in the core environment. The analyst's LangChain calls and the LangGraph workflow use a Langfuse callback when credentials are configured. A client-side OpenTelemetry mask removes free-text trace attributes before export while preserving experiment IDs, model names, and token and cost fields. A callback failure does not stop the approval workflow. The Langfuse experiment loads the same hash-checked `data/holdback.jsonl` file as LangSmith and uses the same deterministic scoring functions. It does not change the model, prompts, rules, or frozen answers. A second live model run can differ from the first; its per-case misses will be compared with the saved LangSmith baseline.
+
+Add `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and your project's regional `LANGFUSE_BASE_URL` to the ignored `.env` file. `LANGFUSE_HOST` is accepted as an alias. The checked-in [environment example](.env.example) contains names only. Then run:
+
+```bash
+uv run --locked --env-file .env python evaluate_langfuse.py --output langfuse-result.json
+```
+
+The local result is ignored by Git. The command authenticates with Langfuse before making any OpenAI calls and may incur API charges. The live Langfuse comparison has not run because these credentials are not configured in this workspace.

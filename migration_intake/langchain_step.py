@@ -9,6 +9,7 @@ from langchain_core.exceptions import OutputParserException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .placement import Placement, recommend
+from .langfuse_step import langfuse_handler
 from .schema import FACT_FIELDS, Evidence, WorkloadProfile
 from .tracing import private_trace_scope
 
@@ -147,7 +148,7 @@ class IntakeAnalyst:
         raise IntakeError(f"extraction failed after {self.max_attempts} attempts") from last_error
 
 
-def openai_analyst() -> IntakeAnalyst:
+def openai_analyst(*, trace_langfuse: bool = True) -> IntakeAnalyst:
     """Create both LangChain steps with the same pinned OpenAI model snapshot."""
     import os
 
@@ -155,7 +156,9 @@ def openai_analyst() -> IntakeAnalyst:
 
     if not os.environ.get("OPENAI_API_KEY"):
         raise IntakeError("OPENAI_API_KEY is not configured")
-    model = ChatOpenAI(model=MODEL_ID, timeout=30, max_retries=2)
+    handler = langfuse_handler() if trace_langfuse else None
+    model = ChatOpenAI(model=MODEL_ID, timeout=30, max_retries=2,
+                       callbacks=[handler] if handler else None)
     return IntakeAnalyst(
         model.with_structured_output(ExtractedFacts, method="json_schema"),
         model.with_structured_output(Explanation, method="json_schema"),

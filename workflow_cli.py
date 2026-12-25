@@ -14,7 +14,7 @@ class LazyAnalyst:
 
     def analyze(self, document):
         if self._analyst is None:
-            self._analyst = openai_analyst()
+            self._analyst = openai_analyst(trace_langfuse=False)
         return self._analyst.analyze(document)
 
 

@@ -20,6 +20,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from .langchain_step import AnalystResult, MAX_DOCUMENT_CHARS
+from .langfuse_step import langfuse_handler
 from .tracing import private_trace_scope
 
 MAX_CLARIFICATIONS = 3
@@ -267,6 +268,14 @@ class MigrationWorkflow:
     def _config(run_id: str) -> dict[str, Any]:
         return {"configurable": {"thread_id": run_id}}
 
+    @staticmethod
+    def _invoke_config(run_id: str) -> dict[str, Any]:
+        config = MigrationWorkflow._config(run_id)
+        handler = langfuse_handler()
+        if handler is not None:
+            config["callbacks"] = [handler]
+        return config
+
     def _row(self, run_id: str):
         row = self.conn.execute("SELECT status, error FROM runs WHERE run_id = ?", (run_id,)).fetchone()
         if row is None:
@@ -301,7 +310,7 @@ class MigrationWorkflow:
             try:
                 with private_trace_scope():
                     self.graph.invoke({"run_id": run_id, "document": document, "clarification_count": 0},
-                                      config=self._config(run_id))
+                                      config=self._invoke_config(run_id))
                 status = self._pending_status(run_id)
                 self.conn.execute("UPDATE runs SET status = ? WHERE run_id = ?", (status, run_id))
             except Exception as exc:
@@ -362,7 +371,7 @@ class MigrationWorkflow:
             self.conn.commit()
             try:
                 with private_trace_scope():
-                    self.graph.invoke(Command(resume=response), config=self._config(run_id))
+                    self.graph.invoke(Command(resume=response), config=self._invoke_config(run_id))
                 self.conn.execute("UPDATE runs SET status = ? WHERE run_id = ?",
                                   (self._pending_status(run_id), run_id))
             except Exception as exc:
