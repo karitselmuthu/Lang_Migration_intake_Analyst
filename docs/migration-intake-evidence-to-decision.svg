@@ -50,7 +50,7 @@
           <text x="540" y="252">Evidence check</text><text x="740" y="252">Coded decision</text>
           <text x="940" y="252">Explanation</text><text x="1140" y="252">Human decision</text>
         </g>
-        <g font-family="'Geist Mono',monospace" font-size="9" text-anchor="middle" fill="#4f5d75">
+        <g font-family="'Geist Mono',monospace" font-size="10" text-anchor="middle" fill="#4f5d75">
           <text x="140" y="316">Invoice API</text><text x="140" y="336">Containers deployed</text><text x="140" y="356">No host OS access</text>
           <text x="340" y="316">application</text><text x="340" y="336">container_ready: true</text><text x="340" y="356">os_control: false</text>
           <text x="540" y="316">Quotes match source</text><text x="540" y="336">Present facts cited</text><text x="540" y="356">Unknown stays null</text>
@@ -62,5 +62,5 @@
         <line x1="64" y1="440" x2="1216" y2="440" stroke="#bfc0c0" stroke-width="1"/>
         <text x="64" y="476" fill="#bf4520" font-family="'Geist Mono',monospace" font-size="10" font-weight="600" letter-spacing="1">IF A REQUIRED FACT IS UNKNOWN</text>
         <text x="64" y="504" fill="#2d3142" font-family="'Geist',system-ui,sans-serif" font-size="12">Ask for the missing fact, add the answer to the intake, and extract again before choosing a target.</text>
-        <text x="64" y="560" fill="#4f5d75" font-family="'Geist Mono',monospace" font-size="9">Source quote example: “No host OS access is required.” → requires_os_control = false</text>
+        <text x="64" y="560" fill="#4f5d75" font-family="'Geist Mono',monospace" font-size="11">Source quote example: “No host OS access is required.” → requires_os_control = false</text>
       </svg>
