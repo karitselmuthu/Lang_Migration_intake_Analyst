@@ -15,7 +15,12 @@ The deterministic foundation, LangChain extraction, LangGraph approval workflow,
 
 ## Build order
 
-![Six-phase build order: first four complete, Langflow browser flow verified with final UI checks pending, LangExtract evaluated and kept optional](docs/migration-intake-build-order.svg)
+![Six-phase build order: first four complete, Langflow built with live review passed and UI acceptance open, LangExtract evaluated below baseline with LangChain kept as default](docs/migration-intake-build-order.svg)
+
+| Phase | Current result | Still needed to close it |
+| --- | --- | --- |
+| Langflow | Built; authenticated browser review completed clarification and approval. | Keyboard-only approval, 200% zoom, contrast, and usability check by an unfamiliar reviewer. |
+| LangExtract | Evaluated on 20 held-back cases; kept as an optional adapter because it scored below LangChain. | Nothing for the extraction comparison; the keep/drop decision is recorded. |
 
 The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline, the [Langfuse comparison](reports/langsmith-vs-langfuse.md), and the [LangExtract decision](reports/langextract-decision.md) are recorded. The local API supplies the Langflow review flow.
 
