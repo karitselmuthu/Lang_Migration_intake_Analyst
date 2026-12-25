@@ -2,15 +2,15 @@
 
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
-## Current build: step 2
+## Current build: step 3 evaluation review
 
-The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow now persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved report is not in this repository, so that result has not been independently verified here. LangSmith, Langfuse, the API, Langflow, and LangExtract remain later phases.
+The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved tuning report is not in this repository, so that result has not been independently verified here. A LangSmith held-back run is complete and its three fact-field misses are under review. Langfuse, the API, Langflow, and LangExtract remain later phases.
 
 ## Build order
 
-![Six-phase build order: LangChain and LangGraph built, LangSmith next, then Langfuse, Langflow, and LangExtract planned](docs/migration-intake-build-order.svg)
+![Six-phase build order: LangChain and LangGraph built, LangSmith evaluation under review, then Langfuse, Langflow, and LangExtract planned](docs/migration-intake-build-order.svg)
 
-The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith is the next phase: evaluate the 20 held-back cases. Langfuse then traces the same runs for comparison. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
+The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith evaluation has run; its field misses need review. Langfuse then traces the same runs for comparison. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
 
 ## Workflow diagram
 
@@ -93,19 +93,30 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 ## Planned phases and limits
 
 1. Save and independently verify the live LangChain tuning report with the pinned model.
-2. Run the LangSmith evaluation against the held-back cases and save its report.
+2. Review the three LangSmith fact-field misses and the reference labels without tuning on the held-back set.
 3. Langfuse tracing of the same runs and a written comparison.
 4. Authenticated local API and Langflow review flow in a separate pinned environment.
 5. LangExtract replacement of extraction only, followed by the same evaluation.
 
-OpenAI is the chosen provider. The approval screen proposal is Langflow first. No independently verified live model accuracy, dependency security scan, branch coverage measurement, or interface test is claimed at this stage. Synthetic documents cannot establish performance on real client documents.
+OpenAI is the chosen provider. The approval screen proposal is Langflow first. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan, branch coverage measurement, or interface test is claimed at this stage.
 
 ## LangSmith held-back evaluation
 
 Step 3 code loads only `data/holdback.jsonl`, verifies its SHA-256 hash and count against `data/manifest.json`, and creates or verifies a matching LangSmith dataset. It runs the pinned LangChain analyst once per case and records deterministic scores for profile validity, exact fact fields, status, and target. The local JSON report includes raw counts and every case's misses. Do not use these cases to tune prompts or rules. LangSmith traces and dataset contents include the synthetic intake text and model inputs and outputs.
 
+The [saved run report](reports/holdback-langsmith-2026-12-25.json) records the first live held-back experiment with the pinned `gpt-5.4-mini-2026-03-17` snapshot. Counts were checked against the report rows and the frozen source hash; LangSmith stored 20 root runs and 20 feedback scores for each of the four checks:
+
+| Check | Matched | Total |
+| --- | ---: | ---: |
+| Valid profiles with evidence for present facts | 20 | 20 |
+| Exact fact fields | 17 | 20 |
+| Status | 20 | 20 |
+| Target, including expected no-target cases | 20 | 20 |
+
+Nine cases expected a placement target; eleven expected no target. H07 missed `container_ready` (`true` expected, `null` extracted); H09 missed `workload_type` (`application` expected, `null` extracted); H18 classified `workload_type` as `database` instead of `application` while still returning the expected conflict status. H07's reference label should be reviewed against the strict rule that container images alone do not establish deployability. No prompt or rule was changed after viewing these held-back cases.
+
 ```bash
 uv run --env-file .env python evaluate_holdback.py --output holdback-result.json
 ```
 
-The ignored `.env` file needs nonempty `OPENAI_API_KEY` and `LANGSMITH_API_KEY` entries plus `LANGSMITH_TRACING=true`. The report is ignored by Git. This command makes live OpenAI and LangSmith API calls and may incur charges. The held-back run has not been executed in this repository session because the LangSmith key is not configured here; no held-back accuracy is claimed.
+The ignored `.env` file needs nonempty `OPENAI_API_KEY` and `LANGSMITH_API_KEY` entries, `LANGSMITH_TRACING=true`, and the endpoint for the key's region. The local `holdback-result.json` is ignored by Git; the saved run report above is tracked. This command makes live OpenAI and LangSmith API calls and may incur charges.
