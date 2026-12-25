@@ -93,9 +93,22 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 ## Planned phases and limits
 
 1. Save and independently verify the live LangChain tuning report with the pinned model.
-2. LangSmith evaluation against the held-back cases.
+2. Run the LangSmith evaluation against the held-back cases and save its report.
 3. Langfuse tracing of the same runs and a written comparison.
 4. Authenticated local API and Langflow review flow in a separate pinned environment.
 5. LangExtract replacement of extraction only, followed by the same evaluation.
 
 OpenAI is the chosen provider. The approval screen proposal is Langflow first. No independently verified live model accuracy, dependency security scan, branch coverage measurement, or interface test is claimed at this stage. Synthetic documents cannot establish performance on real client documents.
+
+## LangSmith held-back evaluation
+
+Step 3 code loads only `data/holdback.jsonl`, verifies its SHA-256 hash and count against `data/manifest.json`, and creates or verifies a matching LangSmith dataset. It runs the pinned LangChain analyst once per case and records deterministic scores for profile validity, exact fact fields, status, and target. The local JSON report includes raw counts and every case's misses. Do not use these cases to tune prompts or rules. LangSmith traces and dataset contents include the synthetic intake text and model inputs and outputs.
+
+```bash
+export OPENAI_API_KEY='your-openai-key'
+export LANGSMITH_API_KEY='your-langsmith-key'
+export LANGSMITH_TRACING=true
+uv run python evaluate_holdback.py --output holdback-result.json
+```
+
+The report is ignored by Git. This command makes live OpenAI and LangSmith API calls and may incur charges. The held-back run has not been executed in this repository session because the required keys are not configured here; no held-back accuracy is claimed.
