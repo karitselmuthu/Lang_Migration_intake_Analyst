@@ -18,6 +18,12 @@ The [editable build-order diagram](docs/migration-intake-build-order.html) shows
 
 The diagram shows the implemented step 2 path. LangGraph checkpoints both waits in SQLite; the model extracts and explains facts, while coded rules choose the target. The [editable HTML diagram](docs/migration-intake-lifecycle.html) uses the diagram-design skill's default style. The README SVG uses system font fallbacks for portable rendering.
 
+## From evidence to decision
+
+![Six-stage learner map: intake text, model-extracted fact profile, code-checked evidence, coded placement target, model explanation, and architect decision](docs/migration-intake-evidence-to-decision.svg)
+
+The [editable learner diagram](docs/migration-intake-evidence-to-decision.html) follows one illustrative synthetic intake. Source quotes support extracted facts; code verifies the evidence and selects the target; the model explains that fixed choice; an architect approves or overrides it. If a required fact is unknown, the workflow asks for more information before placement. The detailed placement branches remain in the rules table below.
+
 ## Rules
 
 | Facts | Outcome |
