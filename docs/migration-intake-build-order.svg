@@ -1,80 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="build-order-title build-order-desc" id="migration-intake-build-order-root">
-        <title id="build-order-title">Migration intake build order</title>
-        <desc id="build-order-desc">Six ordered tool phases. LangChain, LangGraph, LangSmith, and Langfuse are complete. Langflow is next and LangExtract is planned. The rail shows build order, not runtime data flow.</desc>
-  <defs>
-      <style>#migration-intake-build-order-root { --paper:#f5f5f5; --ink:#2d3142; --muted:#4f5d75; --accent:#bf4520; }
-      #migration-intake-build-order-root { color: var(--ink); font-family: 'Geist',system-ui,sans-serif; }
-      #migration-intake-build-order-root .diagram-container { width:100%; overflow-x:auto; }
-      @media print {
-#migration-intake-build-order-root .diagram-container { overflow-x:visible; }
-}</style>
-  </defs>
-        <rect width="1280" height="720" fill="#f5f5f5"/>
-        <text x="88" y="88" fill="#4f5d75" font-family="'Geist Mono',monospace" font-size="9" letter-spacing="1.4">BUILD ORDER · NOT RUNTIME DATA FLOW</text>
-        <line x1="88" y1="112" x2="1192" y2="112" stroke="#bfc0c0" stroke-width="1"/>
-
-        <g aria-hidden="true">
-          <rect x="88" y="240" width="184" height="48" fill="#2d3142" data-role="rail" data-step="langchain" data-index="1" fill-opacity="0.05"/>
-          <rect x="272" y="240" width="184" height="48" fill="#2d3142" data-role="rail" data-step="langgraph" data-index="2" fill-opacity="0.09"/>
-          <rect x="456" y="240" width="184" height="48" fill="#2d3142" data-role="rail" data-step="langsmith" data-index="3" fill-opacity="0.05"/>
-          <rect x="640" y="240" width="184" height="48" fill="#2d3142" data-role="rail" data-step="langfuse" data-index="4" fill-opacity="0.09"/>
-          <rect x="824" y="240" width="184" height="48" fill="#bf4520" data-role="rail" data-step="langflow" data-index="5" data-focal="true" fill-opacity="0.08"/>
-          <rect x="1008" y="240" width="184" height="48" fill="#2d3142" data-role="rail" data-step="langextract" data-index="6" fill-opacity="0.09"/>
-        </g>
-        <line x1="824" y1="240" x2="1008" y2="240" stroke="#bf4520" stroke-width="1"/>
-        <line x1="824" y1="288" x2="1008" y2="288" stroke="#bf4520" stroke-width="1"/>
-
-        <g font-family="'Geist Mono',monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
-          <text x="180" y="164" fill="#4f5d75" data-role="number" data-step="langchain">01</text>
-          <text x="364" y="164" fill="#4f5d75" data-role="number" data-step="langgraph">02</text>
-          <text x="548" y="164" fill="#4f5d75" data-role="number" data-step="langsmith">03</text>
-          <text x="732" y="164" fill="#4f5d75" data-role="number" data-step="langfuse">04</text>
-          <text x="916" y="164" fill="#bf4520" data-role="number" data-step="langflow">05</text>
-          <text x="1100" y="164" fill="#4f5d75" data-role="number" data-step="langextract">06</text>
-        </g>
-        <g aria-hidden="true" stroke-width="1">
-          <line x1="180" y1="184" x2="180" y2="220" stroke="#bfc0c0"/>
-          <line x1="364" y1="184" x2="364" y2="220" stroke="#bfc0c0"/>
-          <line x1="548" y1="184" x2="548" y2="220" stroke="#bfc0c0"/>
-          <line x1="732" y1="184" x2="732" y2="220" stroke="#bfc0c0"/>
-          <line x1="916" y1="184" x2="916" y2="220" stroke="#bf4520"/>
-          <line x1="1100" y1="184" x2="1100" y2="220" stroke="#bfc0c0"/>
-        </g>
-        <g aria-hidden="true" fill="#f5f5f5" stroke-width="1">
-          <circle cx="180" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="langchain"/>
-          <circle cx="364" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="langgraph"/>
-          <circle cx="548" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="langsmith"/>
-          <circle cx="732" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="langfuse"/>
-          <circle cx="916" cy="264" r="36" stroke="none"/>
-          <circle cx="916" cy="264" r="36" fill="#bf4520" stroke="#bf4520" data-role="medallion" data-step="langflow" data-focal="true" fill-opacity="0.08"/>
-          <circle cx="1100" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="langextract"/>
-        </g>
-        <g aria-hidden="true" fill="none" stroke="#2d3142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <g transform="translate(168 252)"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></g>
-          <g transform="translate(352 252)"><path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M15 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 8v8 M9 18h6a2 2 0 0 0 2 -2v-5 M14 14l3 -3l3 3"/></g>
-          <g transform="translate(536 252)"><path d="M4 19h16 M4 15l4 -6l4 2l4 -5l4 4"/></g>
-          <g transform="translate(720 252)"><path d="M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 9h1 M9 13h6 M9 17h6"/></g>
-          <g transform="translate(904 252)" stroke="#bf4520"><path d="M7 4a2 2 0 0 0 -2 2v3a2 3 0 0 1 -2 3a2 3 0 0 1 2 3v3a2 2 0 0 0 2 2 M17 4a2 2 0 0 1 2 2v3a2 3 0 0 0 2 3a2 3 0 0 0 -2 3v3a2 2 0 0 1 -2 2"/></g>
-          <g transform="translate(1088 252)"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M21 21l-6 -6"/></g>
-        </g>
-        <g text-anchor="middle">
-          <g fill="#2d3142" font-family="'Geist',system-ui,sans-serif" font-size="12" font-weight="600">
-            <text x="180" y="360">LangChain</text><text x="364" y="360">LangGraph</text><text x="548" y="360">LangSmith</text><text x="732" y="360">Langfuse</text><text x="916" y="360" fill="#bf4520">Langflow</text><text x="1100" y="360">LangExtract</text>
-          </g>
-          <g fill="#4f5d75" font-family="'Geist Mono',monospace" font-size="9">
-            <text x="180" y="388">Extract facts + explain</text><text x="180" y="408">coded target</text>
-            <text x="364" y="388">Clarify + approve</text><text x="364" y="408">durable state</text>
-            <text x="548" y="388">Trace + score</text><text x="548" y="408">20 held-back cases</text>
-            <text x="732" y="388">Trace same runs</text><text x="732" y="408">compare tools</text>
-            <text x="916" y="388">Visual review flow</text><text x="916" y="408">via local API</text>
-            <text x="1100" y="388">Replace extraction</text><text x="1100" y="408">then re-score</text>
-          </g>
-          <g fill="#4f5d75" font-family="'Geist Mono',monospace" font-size="9" font-weight="600" letter-spacing="1">
-            <text x="180" y="456">BUILT</text><text x="364" y="456">BUILT</text><text x="548" y="456">COMPLETE</text><text x="732" y="456">COMPLETE</text><text x="916" y="456" fill="#bf4520">NEXT</text><text x="1100" y="456">PLANNED</text>
-          </g>
-        </g>
-        <line x1="88" y1="600" x2="1192" y2="600" stroke="#bfc0c0" stroke-width="1"/>
-        <text x="88" y="636" fill="#4f5d75" font-family="'Geist Mono',monospace" font-size="9">Foundation: schema, coded rules, and synthetic cases.</text>
-        <text x="88" y="656" fill="#4f5d75" font-family="'Geist Mono',monospace" font-size="9">A local API is a prerequisite for Langflow; it is not one of the six tool phases.</text>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1262" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Migration intake build order</title>
+  <desc id="diagram-desc">Six phases in build order, not runtime data flow. The first four are complete, Langflow is next, and LangExtract is planned.</desc>
+  <rect width="420" height="1262" fill="#f5f5f5"/>
+  <text x="24" y="44" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="15" font-weight="600">BUILD ORDER · NOT RUNTIME DATA FLOW</text>
+  <rect x="24" y="78" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
+  <text x="42" y="110" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">01  LANGCHAIN</text>
+  <text x="42" y="144" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangChain</text>
+  <text x="42" y="176" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Extract facts and explain</text>
+  <text x="42" y="200" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">the coded target.</text>
+  <text x="308" y="110" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">BUILT</text>
+  <path d="M210 237 v12" stroke="#4f5d75" stroke-width="2"/>
+  <path d="M205 244 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
+  <rect x="24" y="252" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
+  <text x="42" y="284" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">02  LANGGRAPH</text>
+  <text x="42" y="318" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangGraph</text>
+  <text x="42" y="350" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Clarification and approval</text>
+  <text x="42" y="374" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">with durable state.</text>
+  <text x="308" y="284" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">BUILT</text>
+  <path d="M210 411 v12" stroke="#4f5d75" stroke-width="2"/>
+  <path d="M205 418 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
+  <rect x="24" y="426" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
+  <text x="42" y="458" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">03  LANGSMITH</text>
+  <text x="42" y="492" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangSmith</text>
+  <text x="42" y="524" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Trace and score 20</text>
+  <text x="42" y="548" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">held-back cases.</text>
+  <text x="308" y="458" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">DONE</text>
+  <path d="M210 585 v12" stroke="#4f5d75" stroke-width="2"/>
+  <path d="M205 592 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
+  <rect x="24" y="600" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
+  <text x="42" y="632" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">04  LANGFUSE</text>
+  <text x="42" y="666" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Langfuse</text>
+  <text x="42" y="698" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Trace the same runs</text>
+  <text x="42" y="722" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">and compare tools.</text>
+  <text x="308" y="632" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">DONE</text>
+  <path d="M210 759 v12" stroke="#4f5d75" stroke-width="2"/>
+  <path d="M205 766 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
+  <rect x="24" y="774" width="372" height="156" rx="8" fill="#f9eeea" stroke="#bf4520" stroke-width="1.5"/>
+  <text x="42" y="806" fill="#bf4520" font-family="system-ui,sans-serif" font-size="14" font-weight="700">05  LANGFLOW</text>
+  <text x="42" y="840" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Langflow</text>
+  <text x="42" y="872" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Visual review flow</text>
+  <text x="42" y="896" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">through a local API.</text>
+  <text x="308" y="806" fill="#bf4520" font-family="system-ui,sans-serif" font-size="14" font-weight="700">NEXT</text>
+  <path d="M210 933 v12" stroke="#4f5d75" stroke-width="2"/>
+  <path d="M205 940 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
+  <rect x="24" y="948" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
+  <text x="42" y="980" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">06  LANGEXTRACT</text>
+  <text x="42" y="1014" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangExtract</text>
+  <text x="42" y="1046" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Replace extraction,</text>
+  <text x="42" y="1070" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">then re-score.</text>
+  <text x="308" y="980" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">PLANNED</text>
+  <line x1="24" y1="1130" x2="396" y2="1130" stroke="#bfc0c0"/>
+  <text x="24" y="1160" fill="#bf4520" font-family="system-ui,sans-serif" font-size="16" font-weight="600">Foundation: schema, rules, synthetic cases.</text>
+  <text x="24" y="1186" fill="#2d3142" font-family="system-ui,sans-serif" font-size="16" font-weight="400">A local API comes before Langflow.</text>
+  </svg>
