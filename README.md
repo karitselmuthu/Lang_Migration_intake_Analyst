@@ -105,10 +105,7 @@ OpenAI is the chosen provider. The approval screen proposal is Langflow first. N
 Step 3 code loads only `data/holdback.jsonl`, verifies its SHA-256 hash and count against `data/manifest.json`, and creates or verifies a matching LangSmith dataset. It runs the pinned LangChain analyst once per case and records deterministic scores for profile validity, exact fact fields, status, and target. The local JSON report includes raw counts and every case's misses. Do not use these cases to tune prompts or rules. LangSmith traces and dataset contents include the synthetic intake text and model inputs and outputs.
 
 ```bash
-export OPENAI_API_KEY='your-openai-key'
-export LANGSMITH_API_KEY='your-langsmith-key'
-export LANGSMITH_TRACING=true
-uv run python evaluate_holdback.py --output holdback-result.json
+uv run --env-file .env python evaluate_holdback.py --output holdback-result.json
 ```
 
-The report is ignored by Git. This command makes live OpenAI and LangSmith API calls and may incur charges. The held-back run has not been executed in this repository session because the required keys are not configured here; no held-back accuracy is claimed.
+The ignored `.env` file needs nonempty `OPENAI_API_KEY` and `LANGSMITH_API_KEY` entries plus `LANGSMITH_TRACING=true`. The report is ignored by Git. This command makes live OpenAI and LangSmith API calls and may incur charges. The held-back run has not been executed in this repository session because the LangSmith key is not configured here; no held-back accuracy is claimed.
