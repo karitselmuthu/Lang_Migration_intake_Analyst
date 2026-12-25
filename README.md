@@ -6,6 +6,12 @@ An evidence-led, local migration intake assistant. The intended workflow extract
 
 The deterministic foundation and LangChain extraction pipeline are implemented. The LangGraph workflow now persists a run, asks for missing facts, pauses for architect approval, and records one approved or overridden decision. Its restart behavior is covered by disk-backed tests. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets; the saved report is not in this repository, so that result has not been independently verified here. LangSmith, Langfuse, the API, Langflow, and LangExtract remain later phases.
 
+## Build order
+
+![Six-phase build order: LangChain and LangGraph built, LangSmith next, then Langfuse, Langflow, and LangExtract planned](docs/migration-intake-build-order.svg)
+
+The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith is the next phase: evaluate the 20 held-back cases. Langfuse then traces the same runs for comparison. A local API precedes the Langflow review flow. LangExtract later replaces only extraction and is evaluated against the same held-back set.
+
 ## Workflow diagram
 
 ![Migration intake review lifecycle: submitted document, evidence-backed profile, coded placement rules, clarification and approval waits, and recorded or failed outcomes](docs/migration-intake-lifecycle.svg)
