@@ -15,7 +15,7 @@ The deterministic foundation, LangChain extraction, LangGraph approval workflow,
 
 ## Build order
 
-![Six-phase build order: first four complete, Langflow built with live review and UI acceptance passed, LangExtract evaluated below baseline with LangChain kept as default](docs/migration-intake-build-order.svg)
+![Six-phase build order: first five complete, including Langflow with live review and UI acceptance passed, LangExtract evaluated below baseline with LangChain kept as default](docs/migration-intake-build-order.svg)
 
 | Phase | Current result | Still needed to close it |
 | --- | --- | --- |

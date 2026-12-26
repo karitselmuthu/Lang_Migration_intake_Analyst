@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1262" role="img" aria-labelledby="diagram-title diagram-desc" id="migration-intake-build-order-root">
   <title id="diagram-title">Migration intake build order</title>
-  <desc id="diagram-desc">Six phases in build order, not runtime data flow. The first four are complete. Langflow is built and its browser review and UI acceptance checks passed. LangExtract was evaluated and remains optional.</desc>
+  <desc id="diagram-desc">Six phases in build order, not runtime data flow. The first five are complete. Langflow passed its browser review and UI acceptance checks. LangExtract was evaluated and remains optional.</desc>
   <defs>
       <style>#migration-intake-build-order-root { color: #2d3142; font-family: system-ui,sans-serif; }</style>
   </defs>
@@ -12,7 +12,7 @@
   <text x="42" y="144" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangChain</text>
   <text x="42" y="176" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Extract facts and explain</text>
   <text x="42" y="200" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">the coded target.</text>
-  <text x="308" y="110" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">BUILT</text>
+  <text x="378" text-anchor="end" y="110" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">BUILT</text>
   <path d="M210 237 v12" stroke="#4f5d75" stroke-width="2"/>
   <path d="M205 244 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
   <rect x="24" y="252" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
@@ -20,31 +20,31 @@
   <text x="42" y="318" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangGraph</text>
   <text x="42" y="350" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Clarification and approval</text>
   <text x="42" y="374" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">with durable state.</text>
-  <text x="308" y="284" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">BUILT</text>
+  <text x="378" text-anchor="end" y="284" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">BUILT</text>
   <path d="M210 411 v12" stroke="#4f5d75" stroke-width="2"/>
   <path d="M205 418 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
   <rect x="24" y="426" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
   <text x="42" y="458" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">03  LANGSMITH</text>
   <text x="42" y="492" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangSmith</text>
-  <text x="42" y="524" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Trace and score 20</text>
-  <text x="42" y="548" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">held-back cases.</text>
-  <text x="308" y="458" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">DONE</text>
+  <text x="42" y="524" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Trace and score two sets</text>
+  <text x="42" y="548" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">of 20 held-back cases.</text>
+  <text x="378" text-anchor="end" y="458" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">DONE</text>
   <path d="M210 585 v12" stroke="#4f5d75" stroke-width="2"/>
   <path d="M205 592 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
   <rect x="24" y="600" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
   <text x="42" y="632" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">04  LANGFUSE</text>
   <text x="42" y="666" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Langfuse</text>
-  <text x="42" y="698" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Trace the same runs</text>
+  <text x="42" y="698" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Trace the first set</text>
   <text x="42" y="722" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">and compare tools.</text>
-  <text x="308" y="632" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">DONE</text>
+  <text x="378" text-anchor="end" y="632" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">DONE</text>
   <path d="M210 759 v12" stroke="#4f5d75" stroke-width="2"/>
   <path d="M205 766 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
-  <rect x="24" y="774" width="372" height="156" rx="8" fill="#f9eeea" stroke="#bf4520" stroke-width="1.5"/>
-  <text x="42" y="806" fill="#bf4520" font-family="system-ui,sans-serif" font-size="14" font-weight="700">05  LANGFLOW</text>
+  <rect x="24" y="774" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
+  <text x="42" y="806" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">05  LANGFLOW</text>
   <text x="42" y="840" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">Langflow</text>
   <text x="42" y="872" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">Built; live review passed.</text>
   <text x="42" y="896" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">UI acceptance passed.</text>
-  <text x="308" y="806" fill="#bf4520" font-family="system-ui,sans-serif" font-size="14" font-weight="700">BUILT</text>
+  <text x="378" text-anchor="end" y="806" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">DONE</text>
   <path d="M210 933 v12" stroke="#4f5d75" stroke-width="2"/>
   <path d="M205 940 l5 6 5 -6" fill="none" stroke="#4f5d75" stroke-width="2"/>
   <rect x="24" y="948" width="372" height="156" rx="8" fill="#ffffff" stroke="#bfc0c0" stroke-width="1.5"/>
@@ -52,7 +52,7 @@
   <text x="42" y="1014" fill="#2d3142" font-family="system-ui,sans-serif" font-size="23" font-weight="700">LangExtract</text>
   <text x="42" y="1046" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">20-case run below baseline.</text>
   <text x="42" y="1070" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="17" font-weight="400">LangChain stays default.</text>
-  <text x="308" y="980" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">EVALUATED</text>
+  <text x="378" text-anchor="end" y="980" fill="#4f5d75" font-family="system-ui,sans-serif" font-size="14" font-weight="700">EVALUATED</text>
   <line x1="24" y1="1130" x2="396" y2="1130" stroke="#bfc0c0"/>
   <text x="24" y="1160" fill="#bf4520" font-family="system-ui,sans-serif" font-size="16" font-weight="600">Foundation: schema, rules, test cases.</text>
   <text x="24" y="1186" fill="#2d3142" font-family="system-ui,sans-serif" font-size="16" font-weight="400">A local API comes before Langflow.</text>
