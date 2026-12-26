@@ -11,7 +11,7 @@ An evidence-led, local migration intake assistant. The intended workflow extract
 
 ## Current build: Langflow UI acceptance passed
 
-The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. With the current prompt, a saved run matched all 10 tuning cases. The last held-back run, before the latest prompt change, matched all fields in 18 of 20 cases and every status and target; the [prompt change report](reports/container-and-conflict-prompt.md) explains why the held-back set is no longer fully independent.
+The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. With the current prompt, a saved run matched all 10 tuning cases. Its only held-back run, on the second set, matched all fields in 17 of 20 cases, 16 statuses, and 18 targets, with no wrong target recommended; the [prompt change report](reports/container-and-conflict-prompt.md) covers the misses and the limits of both sets.
 
 ## Build order
 
@@ -113,7 +113,7 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 
 ## Remaining checks and limits
 
-1. Run the locked `data/holdback-v2.jsonl` cases once with the current prompt and report every miss.
+1. Fix the four misses from the second held-back run: V02, V03, V08, and V19 in the [prompt change report](reports/container-and-conflict-prompt.md).
 2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
 OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.
@@ -157,6 +157,7 @@ Application traces now hide inputs, outputs, and metadata before upload and reda
 
 ```bash
 uv run --env-file .env python evaluate_holdback.py --output holdback-result.json
+uv run --env-file .env python evaluate_holdback.py --dataset holdback-v2 --output holdback-result.json
 ```
 
 The ignored `.env` file needs nonempty `OPENAI_API_KEY` and `LANGSMITH_API_KEY` entries, `LANGSMITH_TRACING=true`, and the endpoint for the key's region. The local `holdback-result.json` is ignored by Git; the saved run report above is tracked. This command makes live OpenAI and LangSmith API calls and may incur charges.

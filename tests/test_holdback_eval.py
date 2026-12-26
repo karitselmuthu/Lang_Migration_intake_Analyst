@@ -13,6 +13,11 @@ class HoldbackEvaluationTests(unittest.TestCase):
         self.assertEqual(digest, "972f67521a1d8560b71ae28bf8e47fdae9ce7d9cd2ac77cecdd4135e6454c0a9")
         self.assertEqual(len(dataset_examples(cases)), 20)
 
+    def test_second_frozen_set_loads_by_name(self):
+        cases, digest = load_cases("holdback-v2")
+        self.assertEqual([case["id"] for case in cases], [f"V{number:02}" for number in range(1, 21)])
+        self.assertEqual(digest, "9a13c0884727c3cd8d0ad4a6e8792167fbb8c928a3c11e25bd0e67806ecf54bc")
+
     def test_scores_reject_missing_evidence_and_report_every_miss(self):
         cases, digest = load_cases()
         expected = dataset_examples(cases)[0]

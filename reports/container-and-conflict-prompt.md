@@ -37,5 +37,21 @@ Added later on 2026-12-26, after the results above. A form could name two databa
 
 - Tuning: [10 of 10](tuning-langchain-2026-12-26-contradictions.json) on fields, statuses, and targets.
 - 28 synthetic documents, four runs each: 111 of 112 correct. The one miss stopped with an error. These documents were used to develop the wording, so this is not an unbiased score. They include the false conflicts listed under Limits, which passed.
-- No held-back set has been run with this wording. `data/holdback-v2.jsonl` remains unused.
+- The second held-back set was run once with this wording; see below.
 - The optional LangExtract adapter does not have the contradiction or separate-message changes.
+
+## Second held-back set, first run
+
+`data/holdback-v2.jsonl` was run once on 2026-12-26 with the code in commit `53e6d2b`. The [saved report](holdback-v2-langsmith-2026-12-26.json) was checked against the hash-locked cases.
+
+| Valid profiles | Exact profiles | Statuses | Targets |
+| --- | --- | --- | --- |
+| 19/20 | 17/20 | 16/20 | 18/20 |
+
+No case received a wrong target. The four misses:
+
+- **V02** and **V03**: an application that uses another system's Redis cache or SQL Server database was flagged as a conflict. V03 should have been VM.
+- **V08**: the facts were right, but an abandoned container trial was also reported as a contradiction.
+- **V19**: a form with no workload facts ended in an extraction error instead of a question. The report does not record the underlying cause.
+
+This is below the first set's 20/20 statuses and targets, but the sets differ and this one targets known weak points. Claude wrote both the prompt and these cases, so the score is not fully independent. Any change made in response to these misses uses up this set as an unbiased test.

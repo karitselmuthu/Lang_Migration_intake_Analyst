@@ -1,0 +1,224 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "dataset": "migration-intake-holdback-9a13c0884727",
+  "dataset_sha256": "9a13c0884727c3cd8d0ad4a6e8792167fbb8c928a3c11e25bd0e67806ecf54bc",
+  "experiment": "migration-intake-langchain-holdback-ab03fe62",
+  "experiment_url": "https://aws.smith.langchain.com/o/e1df9c7b-4d6e-4af5-b4ed-57d7571e756e/datasets/689e726b-5305-4342-8af1-7ad16ce82502/compare?selectedSessions=20046cef-fba7-443e-a0b9-d902be06c284",
+  "cases": 20,
+  "valid_profiles": 19,
+  "exact_fields": 17,
+  "status_matches": 16,
+  "target_matches": 18,
+  "results": [
+    {
+      "id": "V01",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS",
+      "error": null
+    },
+    {
+      "id": "V02",
+      "valid_profile": true,
+      "field_misses": {
+        "cache_engine": {
+          "expected": null,
+          "actual": "redis"
+        }
+      },
+      "expected_status": "needs_information",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V03",
+      "valid_profile": true,
+      "field_misses": {
+        "database_engine": {
+          "expected": null,
+          "actual": "sql_server"
+        }
+      },
+      "expected_status": "ready",
+      "actual_status": "conflict",
+      "expected_target": "VM",
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V04",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure SQL",
+      "actual_target": "Azure SQL",
+      "error": null
+    },
+    {
+      "id": "V05",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure Redis",
+      "actual_target": "Azure Redis",
+      "error": null
+    },
+    {
+      "id": "V06",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "PostgreSQL",
+      "actual_target": "PostgreSQL",
+      "error": null
+    },
+    {
+      "id": "V07",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS",
+      "error": null
+    },
+    {
+      "id": "V08",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V09",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V10",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null
+    },
+    {
+      "id": "V11",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V12",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V13",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V14",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V15",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V16",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V17",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure Redis",
+      "actual_target": "Azure Redis",
+      "error": null
+    },
+    {
+      "id": "V18",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "V19",
+      "valid_profile": false,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "error",
+      "expected_target": null,
+      "actual_target": null,
+      "error": "extraction failed after 2 attempts"
+    },
+    {
+      "id": "V20",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS",
+      "error": null
+    }
+  ]
+}

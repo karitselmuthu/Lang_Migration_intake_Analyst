@@ -15,8 +15,8 @@ from migration_intake.schema import FACT_FIELDS, WorkloadProfile
 ROOT = Path(__file__).resolve().parent
 
 
-def load_cases() -> tuple[list[dict], str]:
-    manifest = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))["holdback"]
+def load_cases(name: str = "holdback") -> tuple[list[dict], str]:
+    manifest = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))[name]
     source = (ROOT / "data" / manifest["file"]).read_bytes()
     digest = hashlib.sha256(source).hexdigest()
     if digest != manifest["sha256"]:
@@ -109,12 +109,14 @@ def build_report(rows: list[dict], dataset_name: str, digest: str, experiment_na
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate 20 frozen cases in LangSmith")
     parser.add_argument("--output", type=Path, help="optional local JSON report path")
+    parser.add_argument("--dataset", choices=("holdback", "holdback-v2"), default="holdback",
+                        help="frozen case set to run")
     args = parser.parse_args()
     if not os.getenv("LANGSMITH_API_KEY"):
         parser.exit(2, "Evaluation unavailable: LANGSMITH_API_KEY is not configured\n")
     if not os.getenv("OPENAI_API_KEY"):
         parser.exit(2, "Evaluation unavailable: OPENAI_API_KEY is not configured\n")
-    cases, digest = load_cases()
+    cases, digest = load_cases(args.dataset)
     analyst = openai_analyst()
     client = Client()
     dataset_name = f"migration-intake-holdback-{digest[:12]}"
