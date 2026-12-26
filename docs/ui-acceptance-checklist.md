@@ -77,4 +77,8 @@ Issues that did not block a check:
 - Fixed after the review: text in parentheses or square brackets could render as math in chat replies. Checked in the browser with parentheses, brackets, math delimiters, a Markdown link, an image, and HTML; all displayed as literal text. Bare web addresses still become clickable links that show their real destination.
 - With the documented settings, Langflow logs an API key decryption error at startup. Its database in `langflow/.venv` holds a credential saved before `.local_langflow/secret_key` was regenerated. The review flow reads its key from the process environment and does not use that credential.
 
-Still open: the unfamiliar-reviewer check, and one live-model run after the OpenAI key is replaced.
+## Live-model run: 2026-12-26
+
+After the OpenAI key was replaced, the documented Invoice API command ran in the same browser setup at emulated 200% zoom, with the real API and the pinned `gpt-5.4-mini-2026-03-17` model. The model asked for `container_ready`. Answering `yes` in the suggested command produced an AKS recommendation (`application.container_ready`) with a source quote for each extracted fact, and the suggested approval command finished with `Status: approved`. Focus stayed in the chat input and nothing was clipped.
+
+Still open: the unfamiliar-reviewer check.
