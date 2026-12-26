@@ -110,9 +110,29 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 ## Remaining checks and limits
 
 1. Save and independently verify the live LangChain tuning report with the pinned model.
-2. Complete dependency security checks in both pinned environments.
+2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
-OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan or branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.
+OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.
+
+### Dependency scan: 2026-12-26
+
+`uv audit` compared both lockfiles with published advisories. It does not review this project's own code.
+
+- **Core:** no known vulnerabilities in 95 packages.
+- **Langflow:** six distinct vulnerabilities in 470 packages. The tool lists ten because four have two advisory entries.
+
+| Package | Advisory and severity | Status |
+| --- | --- | --- |
+| `orjson` 3.13.0 | CVE-2026-120506 (critical), CVE-2026-111186 (high), CVE-2026-111182 (high), CVE-2026-111189 (moderate) | No fixed release. |
+| `transformers` 5.24.1 | CVE-2026-145808 (high), in the `transformers serve` command | Fixed in 5.25.0, but every fixed release needs `huggingface-hub` 2.x, which conflicts with the `litellm` version Langflow 1.14.1 requires. This project does not run that command. |
+| `pillow` 13.0.0 | CVE-2026-137940 (moderate) | No fixed release. |
+
+`langchain-community` and `langchain-experimental`, both required by Langflow, are archived. Until fixes are available, keep Langflow on `127.0.0.1` with sign-in enabled and do not give it untrusted files. To repeat the scan:
+
+```bash
+uv audit --locked
+uv audit --project langflow --locked
+```
 
 ## LangSmith held-back evaluation
 
