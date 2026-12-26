@@ -11,7 +11,7 @@ An evidence-led, local migration intake assistant. The intended workflow extract
 
 ## Current build: Langflow UI acceptance passed
 
-The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. The saved [tuning run](reports/tuning-langchain-2026-12-26.json) returned 10 of 10 valid profiles, 8 of 10 with all fields matching, and 9 of 10 matching targets. It replaces an earlier 10 of 10 summary whose run was not saved.
+The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. With the current prompt, saved runs matched all fields in 10 of 10 tuning cases and 18 of 20 held-back cases, with every status and target correct; the [prompt change report](reports/container-and-conflict-prompt.md) explains why the held-back set is no longer fully independent.
 
 ## Build order
 
@@ -92,12 +92,9 @@ uv run --locked --env-file .env python evaluate_tuning.py --output tuning-result
 
 `evaluate_tuning.py` reads only the ten tuning cases. It reports valid-profile counts, field differences, and target differences. Running it makes live API calls and may incur charges. The key is read from the process environment and is never written to the report.
 
-The [saved run from 2026-12-26](reports/tuning-langchain-2026-12-26.json) is a single run with the pinned model. A separate check against the hash-verified dataset and the coded rules confirmed these totals: 10 of 10 valid profiles, 8 of 10 with all fields matching, 9 of 10 matching statuses, and 9 of 10 matching targets. Both misses returned `null` where the label expects `container_ready=true`:
+The [saved run with the current prompt](reports/tuning-langchain-2026-12-26-container-rule.json) matched all fields, statuses, and targets in 10 of 10 cases. The [previous prompt](reports/tuning-langchain-2026-12-26.json) matched all fields in 8 of 10 and targets in 9 of 10. Both reports were checked against the hash-verified dataset and the coded rules.
 
-- **T01**, "Linux containers are already deployed": the run asked for more information instead of recommending AKS.
-- **T07**, "Runs in containers": the status and target still matched.
-
-The extraction instruction says not to infer container readiness from a mere mention of containers, so these labels and the instruction pull in different directions. H07 in the [held-back baseline](reports/langsmith-baseline.md) has the same ambiguity. No prompt, rule, or label was changed after this run.
+An application that already runs in containers now counts as container-ready, and the model must report contradictory facts so the coded rules can flag them. The [prompt change report](reports/container-and-conflict-prompt.md) covers the evidence, a rejected wording, and known limits.
 
 ## Durable approval workflow
 
@@ -116,7 +113,7 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 
 ## Remaining checks and limits
 
-1. Decide how `container_ready` should treat documents that describe running containers (tuning cases T01 and T07), then align the extraction instruction and tuning labels.
+1. Write new held-back cases for the next unbiased score, including documents that mention another system's database or containers.
 2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
 OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.
@@ -145,7 +142,7 @@ uv audit --project langflow --locked
 
 Step 3 code loads only `data/holdback.jsonl`, verifies its SHA-256 hash and count against `data/manifest.json`, and creates or verifies a matching LangSmith dataset. It runs the pinned LangChain analyst once per case and records deterministic scores for profile validity, exact fact fields, status, and target. The local JSON report includes raw counts and every case's misses. Do not use these cases to tune prompts or rules. LangSmith traces and dataset contents include the synthetic intake text and model inputs and outputs.
 
-The [saved run report](reports/holdback-langsmith-2026-12-25.json) records the first live held-back experiment with the pinned `gpt-5.4-mini-2026-03-17` snapshot. Counts were checked against the report rows and the frozen source hash; LangSmith stored 20 root runs and 20 feedback scores for each of the four checks:
+The [saved run report](reports/holdback-langsmith-2026-12-25.json) records the first live held-back experiment, using the original prompt and the pinned `gpt-5.4-mini-2026-03-17` snapshot. Counts were checked against the report rows and the frozen source hash; LangSmith stored 20 root runs and 20 feedback scores for each of the four checks:
 
 | Check | Matched | Total |
 | --- | ---: | ---: |

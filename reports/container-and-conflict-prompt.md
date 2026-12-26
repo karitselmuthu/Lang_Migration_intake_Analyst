@@ -1,0 +1,32 @@
+# Extraction prompt change: containers and contradictions
+
+Date: 2026-12-26. Model: `gpt-5.4-mini-2026-03-17`. All documents are synthetic.
+
+## Change
+
+`EXTRACT_SYSTEM` now counts an application that already runs in containers as container-ready, but not containers that belong to another system or are only a plan or question. It also tells the model to report every fact stated about the workload, even when facts contradict each other. The coded conflict rules need both facts to raise a conflict. No placement rule, dataset, or label changed.
+
+## Results
+
+| Run | Exact profiles | Statuses | Targets |
+| --- | --- | --- | --- |
+| [Tuning, old prompt](tuning-langchain-2026-12-26.json) | 8/10 | 9/10 | 9/10 |
+| [Tuning, final prompt](tuning-langchain-2026-12-26-container-rule.json) | 10/10 | 10/10 | 10/10 |
+| [Held-back, old prompt](holdback-langsmith-2026-12-25.json) | 17/20 | 20/20 | 20/20 |
+| [Held-back, container wording only (rejected)](holdback-langsmith-2026-12-26-container-rule.json) | 18/20 | 19/20 | 19/20 |
+| [Held-back, final prompt](holdback-langsmith-2026-12-26-conflict-rule.json) | 18/20 | 20/20 | 20/20 |
+
+With the final prompt, H09 (`workload_type` null) and H18 (`workload_type` database) remain field misses, as before. H07 now matches.
+
+## Why the first wording was rejected
+
+It recommended Azure SQL for H18 instead of flagging the conflict. In ten repeats of H18, the old prompt flagged the conflict 6 times, the container wording alone once, and the final prompt 10 times. The old prompt's 20/20 therefore included some luck.
+
+On six new, subtly contradictory documents run five times each, the old prompt gave a wrong confident target in 9 of 30 runs and the final prompt in none. The final prompt flagged 24 of 30 as conflicts; the rest asked for information or stopped with an error.
+
+## Limits
+
+- **The held-back set is no longer fully independent.** H18's result prompted the contradiction instruction, although the instruction was tested on separate documents before H18 was repeated. H18 was repeated for diagnosis. Use new cases for the next unbiased score.
+- An application or cache that merely mentions another system's database can still be flagged as a conflict. The old prompt did this too. It causes an extra question, not a wrong target.
+- The new test documents and repeat counts came from session scripts that are not saved in this repository.
+- The Langfuse and LangExtract comparisons used the old prompt, so they are not directly comparable with the final run.

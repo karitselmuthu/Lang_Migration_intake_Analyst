@@ -32,7 +32,7 @@ Open `http://127.0.0.1:7860` and sign in as `architect` using `LANGFLOW_SUPERUSE
    {"action":"resume","run_id":"RUN_ID","response":{"information":"The Invoice API can be deployed as a container."}}
    ```
 
-   Continue until the run waits for an approval action. The model may return different facts, so follow the actual pending prompt rather than assuming a target.
+   Continue until the run waits for an approval action. With the current prompt, this example usually goes straight to `waiting_approval`; if it does, skip to step 3. The model may return different facts, so follow the actual pending prompt rather than assuming a target.
 3. Replace `RUN_ID` and submit this approval command:
 
    ```json

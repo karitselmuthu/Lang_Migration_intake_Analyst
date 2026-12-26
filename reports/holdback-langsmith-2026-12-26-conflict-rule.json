@@ -1,0 +1,224 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "dataset": "migration-intake-holdback-972f67521a1d",
+  "dataset_sha256": "972f67521a1d8560b71ae28bf8e47fdae9ce7d9cd2ac77cecdd4135e6454c0a9",
+  "experiment": "migration-intake-langchain-holdback-da2f0974",
+  "experiment_url": "https://aws.smith.langchain.com/o/e1df9c7b-4d6e-4af5-b4ed-57d7571e756e/datasets/68959ed3-7e33-4128-9da3-38c70596fe8a/compare?selectedSessions=c4dcb799-0b56-4579-9e0f-a7c4e6fd5e7a",
+  "cases": 20,
+  "valid_profiles": 20,
+  "exact_fields": 18,
+  "status_matches": 20,
+  "target_matches": 20,
+  "results": [
+    {
+      "id": "H01",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS",
+      "error": null
+    },
+    {
+      "id": "H02",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS",
+      "error": null
+    },
+    {
+      "id": "H03",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null
+    },
+    {
+      "id": "H04",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null
+    },
+    {
+      "id": "H05",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null
+    },
+    {
+      "id": "H06",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM",
+      "error": null
+    },
+    {
+      "id": "H07",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H08",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H09",
+      "valid_profile": true,
+      "field_misses": {
+        "workload_type": {
+          "expected": "application",
+          "actual": null
+        }
+      },
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H10",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure SQL",
+      "actual_target": "Azure SQL",
+      "error": null
+    },
+    {
+      "id": "H11",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "PostgreSQL",
+      "actual_target": "PostgreSQL",
+      "error": null
+    },
+    {
+      "id": "H12",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H13",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H14",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure Redis",
+      "actual_target": "Azure Redis",
+      "error": null
+    },
+    {
+      "id": "H15",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "unsupported",
+      "actual_status": "unsupported",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H16",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H17",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H18",
+      "valid_profile": true,
+      "field_misses": {
+        "workload_type": {
+          "expected": "application",
+          "actual": "database"
+        }
+      },
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H19",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    },
+    {
+      "id": "H20",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "conflict",
+      "actual_status": "conflict",
+      "expected_target": null,
+      "actual_target": null,
+      "error": null
+    }
+  ]
+}

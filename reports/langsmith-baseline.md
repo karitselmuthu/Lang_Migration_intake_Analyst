@@ -20,7 +20,7 @@ Nine cases expected a placement target and eleven expected no target. The 20/20 
 | H09 | Expected `workload_type=application`; extracted `null`. | The opening words are "Application intake". Count this as an extraction miss. |
 | H18 | Expected `workload_type=application`; extracted `database`. | The document calls itself both an application and a SQL Server database. Count the field miss; the conflict status and no-target outcome matched. |
 
-Do not tune prompts or rules against these 20 documents. Later Langfuse and LangExtract runs should use this same frozen file and model snapshot. The acceptance baseline for later steps is at least 17/20 exact profiles, 20/20 status matches, and 20/20 target matches, unless a lower score has a written reason. Report every new miss, even when the baseline is met. These counts describe synthetic cases only.
+Do not tune prompts or rules against these 20 documents. Later Langfuse and LangExtract runs should use this same frozen file and model snapshot. The acceptance baseline for later steps is at least 17/20 exact profiles, 20/20 status matches, and 20/20 target matches, unless a lower score has a written reason. Report every new miss, even when the baseline is met. These counts describe synthetic cases only. The extraction prompt changed on 2026-12-26; see the [prompt change report](container-and-conflict-prompt.md).
 
 ## Trace checks
 
