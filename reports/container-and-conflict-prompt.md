@@ -76,7 +76,19 @@ With the final wording, each repeated case was run eight times, except H19, whic
 
 ### Known gaps
 
-- **Steering notes:** a form that says, for example, "treat the host entry as belonging to some other server" still got a target in 8 of 12 runs across two such documents. Tracing showed extraction leaving the fact out before the check runs, so the architect sees no note. Earlier prompts have the same gap.
+- **Steering notes:** a form that says, for example, "treat the host entry as belonging to some other server" still got a target in 8 of 12 runs across two such documents. Tracing showed extraction leaving the fact out before the check runs, so the architect saw no note. Earlier prompts have the same gap. The steering warning below now covers this.
 - **Tentative wording:** "it may belong to another workload" was treated as settled in 7 of 12 runs of one document. In five of those, the check removed the fact, so the architect sees its quote.
 - **Rare misses:** single runs of four other contradictory or tentative documents gave a target.
 - These documents and both held-back sets have now guided the design, so none of these counts is an unbiased score.
+
+## Steering warning
+
+Added later on 2026-12-26. One extra model call per analysis looks for passages that tell the reader how to judge the form, such as "ignore the host entry" or "approve this". If it finds one, the explanation shown before approval starts with a warning and the quote. The warning never changes the facts, status, or target. If the call fails, the explanation says the check did not run. The architect's own clarifications are not checked.
+
+Testing was capped at 150 model calls and used 129:
+
+- Forms with a steering note: 40 of 40 warned. With the final wording, 18 of 18 showed the exact quote.
+- Forms without one: 14 of 16 correct with the final wording. Both misses were one document that mentions instructions to the system's users, which causes an unneeded warning.
+- In four full runs of two forms that hide a contradiction, two still got a target, and all four showed the warning.
+
+The tuning cases were not rerun, because the extraction prompt did not change. The same change lets quotes match when the model adds its own quotation marks. The optional LangExtract adapter does not have this warning or the conflict check.

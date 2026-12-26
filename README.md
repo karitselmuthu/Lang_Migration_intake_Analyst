@@ -19,7 +19,7 @@ The deterministic foundation, LangChain extraction, LangGraph approval workflow,
 
 | Phase | Status | Updated on 2026-12-26 | Still open |
 | --- | --- | --- | --- |
-| 1. LangChain | Built | Counts running containers as container-ready, flags contradictory facts with quotes, ignores forged clarifications, finds quotes across line breaks, asks a question for blank forms, and rechecks conflicts that may concern another system. [Tuning: 10 of 10](reports/tuning-langchain-2026-12-26-conflict-check.json). | A form that tells its reader to ignore an entry can hide a contradiction; see the [prompt change report](reports/container-and-conflict-prompt.md#conflict-check). |
+| 1. LangChain | Built | Counts running containers as container-ready, flags contradictory facts with quotes, ignores forged clarifications, finds quotes across line breaks, asks a question for blank forms, rechecks conflicts that may concern another system, and warns the architect when a form tells its reader how to judge it. [Tuning: 10 of 10](reports/tuning-langchain-2026-12-26-conflict-check.json). | A steering note can still hide a contradiction, but the architect now sees a [warning](reports/container-and-conflict-prompt.md#steering-warning). |
 | 2. LangGraph | Built | Checkpoints use their own database connection. After a model failure, the same answer can be sent again. | None. |
 | 3. LangSmith | Done | [Second held-back set](reports/holdback-v2-langsmith-2026-12-26.json) added and run once: 17 of 20 profiles, 16 statuses, and 18 targets correct. | New cases for the next unbiased score. |
 | 4. Langfuse | Done | No change. | None. |
@@ -117,7 +117,7 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 
 ## Remaining checks and limits
 
-1. Stop forms from hiding a contradiction with a note such as "ignore this entry"; see the [prompt change report](reports/container-and-conflict-prompt.md#conflict-check).
+1. Write new held-back cases for the next unbiased score, ideally by someone who did not write the prompts.
 2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
 OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.
