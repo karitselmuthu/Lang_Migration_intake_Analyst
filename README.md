@@ -15,12 +15,16 @@ The deterministic foundation, LangChain extraction, LangGraph approval workflow,
 
 ## Build order
 
-![Six-phase build order: first five complete, including Langflow with live review and UI acceptance passed, LangExtract evaluated below baseline with LangChain kept as default](docs/migration-intake-build-order.svg)
+<img src="docs/migration-intake-build-order.svg" width="640" alt="Six phases in build order with status and latest update. LangChain and LangGraph are built; LangSmith, Langfuse, and Langflow are done; LangExtract is evaluated and optional.">
 
-| Phase | Current result | Still needed to close it |
-| --- | --- | --- |
-| Langflow | Built; live browser review and all four [UI acceptance checks](docs/ui-acceptance-checklist.md) passed. | None for this phase. |
-| LangExtract | Evaluated on 20 held-back cases; kept as an optional adapter because it scored below LangChain. | Nothing for the extraction comparison; the keep/drop decision is recorded. |
+| Phase | Status | Updated on 2026-12-26 | Still open |
+| --- | --- | --- | --- |
+| 1. LangChain | Built | Counts running containers as container-ready, flags contradictory facts with quotes, ignores forged clarifications, finds quotes across line breaks, and asks a question for blank forms. [Tuning: 10 of 10](reports/tuning-langchain-2026-12-26-contradictions.json). | False conflicts V02, V03, and V08 in the [prompt change report](reports/container-and-conflict-prompt.md). |
+| 2. LangGraph | Built | Checkpoints use their own database connection. After a model failure, the same answer can be sent again. | None. |
+| 3. LangSmith | Done | [Second held-back set](reports/holdback-v2-langsmith-2026-12-26.json) added and run once: 17 of 20 profiles, 16 statuses, and 18 targets correct. | New cases for the next unbiased score. |
+| 4. Langfuse | Done | No change. | None. |
+| 5. Langflow | Done | All four [UI acceptance checks](docs/ui-acceptance-checklist.md) passed. Replies show the next command, display source text literally, and explain empty messages. | [Dependency rescan](#dependency-scan-2026-12-26) when fixes are released. |
+| 6. LangExtract | Evaluated | No change. Optional, because it scored below LangChain on the first 20 cases. | None. |
 
 The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline, the [Langfuse comparison](reports/langsmith-vs-langfuse.md), and the [LangExtract decision](reports/langextract-decision.md) are recorded. The local API supplies the Langflow review flow.
 
@@ -113,7 +117,7 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 
 ## Remaining checks and limits
 
-1. Fix the four misses from the second held-back run: V02, V03, V08, and V19 in the [prompt change report](reports/container-and-conflict-prompt.md).
+1. Fix the false conflicts from the second held-back run: V02, V03, and V08 in the [prompt change report](reports/container-and-conflict-prompt.md).
 2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
 OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.
