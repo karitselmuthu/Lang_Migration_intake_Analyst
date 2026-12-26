@@ -85,6 +85,15 @@ class LangChainStepTests(unittest.TestCase):
             IntakeAnalyst(FakeRunnable(extracted()), FakeRunnable(), max_attempts=1).analyze(
                 "This application is containerready and needs no OS control.")
 
+    def test_quote_about_a_blank_field_is_ignored(self):
+        blank = extracted(workload_type=None, container_ready=None, requires_os_control=None,
+                          evidence=[{"field": "workload_type", "quote": "Purpose was left blank."}])
+        extractor = FakeRunnable(blank)
+        result = IntakeAnalyst(extractor, FakeRunnable()).analyze("Owner: HR. Purpose was left blank.")
+        self.assertEqual(result.placement.required_fields, ("workload_type",))
+        self.assertEqual(result.profile.evidence, {})
+        self.assertEqual(len(extractor.calls), 1)
+
     def test_two_values_for_one_fact_are_a_conflict(self):
         document = "Database. Section 2: PostgreSQL 14. Section 5: SQL Server\n2019."
         facts = extracted(workload_type="database", container_ready=None, requires_os_control=None,

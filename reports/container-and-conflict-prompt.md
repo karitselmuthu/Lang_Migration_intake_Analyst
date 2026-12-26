@@ -52,6 +52,6 @@ No case received a wrong target. The four misses:
 
 - **V02** and **V03**: an application that uses another system's Redis cache or SQL Server database was flagged as a conflict. V03 should have been VM.
 - **V08**: the facts were right, but an abandoned container trial was also reported as a contradiction.
-- **V19**: a form with no workload facts ended in an extraction error instead of a question. The report does not record the underlying cause.
+- **V19**: a form with no workload facts ended in an extraction error instead of a question. The trace shows why: the model correctly left `workload_type` empty but quoted "What the workload does was left blank" as evidence, and the schema rejects evidence for an empty fact. Fixed later on 2026-12-26 by ignoring such quotes. In 30 repeat runs of V19 and two similar forms, all asked for the workload type, including five with such a quote. The saved score above is unchanged.
 
-This is below the first set's 20/20 statuses and targets, but the sets differ and this one targets known weak points. Claude wrote both the prompt and these cases, so the score is not fully independent. Any change made in response to these misses uses up this set as an unbiased test.
+This is below the first set's 20/20 statuses and targets, but the sets differ and this one targets known weak points. Claude wrote both the prompt and these cases, so the score is not fully independent. The V19 fix responds to this set, so later scores on it are no longer unbiased.

@@ -166,7 +166,8 @@ class IntakeAnalyst:
                 for item in output.evidence:
                     if item.field in evidence:
                         raise ValueError("duplicate evidence for one fact")
-                    if item.field not in contradictions:
+                    # The model may quote "left blank" for an unknown fact, or requote a contradiction.
+                    if facts[item.field] is not None:
                         evidence[item.field] = locate(item.quote, document)
                 for name, value in facts.items():
                     if value is not None and name not in evidence:
