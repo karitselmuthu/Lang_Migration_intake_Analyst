@@ -11,7 +11,7 @@ An evidence-led, local migration intake assistant. The intended workflow extract
 
 ## Current build: Langflow UI acceptance passed
 
-The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. With the current prompt, saved runs matched all fields in 10 of 10 tuning cases and 18 of 20 held-back cases, with every status and target correct; the [prompt change report](reports/container-and-conflict-prompt.md) explains why the held-back set is no longer fully independent.
+The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. With the current prompt, a saved run matched all 10 tuning cases. The last held-back run, before the latest prompt change, matched all fields in 18 of 20 cases and every status and target; the [prompt change report](reports/container-and-conflict-prompt.md) explains why the held-back set is no longer fully independent.
 
 ## Build order
 
@@ -92,7 +92,7 @@ uv run --locked --env-file .env python evaluate_tuning.py --output tuning-result
 
 `evaluate_tuning.py` reads only the ten tuning cases. It reports valid-profile counts, field differences, and target differences. Running it makes live API calls and may incur charges. The key is read from the process environment and is never written to the report.
 
-The [saved run with the current prompt](reports/tuning-langchain-2026-12-26-container-rule.json) matched all fields, statuses, and targets in 10 of 10 cases. The [previous prompt](reports/tuning-langchain-2026-12-26.json) matched all fields in 8 of 10 and targets in 9 of 10. Both reports were checked against the hash-verified dataset and the coded rules.
+The [saved run with the current prompt](reports/tuning-langchain-2026-12-26-contradictions.json) matched all fields, statuses, and targets in 10 of 10 cases. The [previous prompt](reports/tuning-langchain-2026-12-26.json) matched all fields in 8 of 10 and targets in 9 of 10. Both reports were checked against the hash-verified dataset and the coded rules.
 
 An application that already runs in containers now counts as container-ready, and the model must report contradictory facts so the coded rules can flag them. The [prompt change report](reports/container-and-conflict-prompt.md) covers the evidence, a rejected wording, and known limits.
 
@@ -109,7 +109,7 @@ uv run --locked --env-file .env python workflow_cli.py respond RUN_ID '{"action"
 uv run --locked --env-file .env python workflow_cli.py respond RUN_ID '{"action":"request_information","question":"Who owns the service?"}'
 ```
 
-Use the `run_id` returned by `start`. The status output includes the current recommendation and a `pending` prompt when it is waiting. A missing or conflicting profile can request clarification up to three times. The architect can approve, override with a target and reason, or ask for more information. A second resume after a final decision returns the same saved decision. The workflow does not create Azure resources. Starting or clarifying a run invokes the configured OpenAI model; reading status or approving a ready run does not require an API key.
+Use the `run_id` returned by `start`. The status output includes the current recommendation and a `pending` prompt when it is waiting. A missing or conflicting profile can request clarification up to three times. If the model fails while processing an answer, the run stays at the same question and the attempt is not counted, so the answer can be sent again. The architect can approve, override with a target and reason, or ask for more information. A second resume after a final decision returns the same saved decision. The workflow does not create Azure resources. Starting or clarifying a run invokes the configured OpenAI model; reading status or approving a ready run does not require an API key.
 
 ## Remaining checks and limits
 

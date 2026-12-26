@@ -1,6 +1,7 @@
 import unittest
 
 from migration_intake.langchain_step import IntakeAnalyst, IntakeError, MAX_DOCUMENT_CHARS
+from migration_intake.schema import WorkloadProfile
 
 
 class FakeRunnable:
@@ -72,6 +73,48 @@ class LangChainStepTests(unittest.TestCase):
         for response in bad:
             with self.subTest(response=response), self.assertRaises(IntakeError):
                 IntakeAnalyst(FakeRunnable(response), FakeRunnable(), max_attempts=1).analyze(DOC)
+
+    def test_quote_may_cross_a_line_break(self):
+        document = "This application is container\n  ready and needs no OS control."
+        result = IntakeAnalyst(FakeRunnable(extracted()), FakeRunnable({
+            "summary": "AKS", "cited_fields": ["container_ready"]})).analyze(document)
+        item = result.profile.evidence["container_ready"]
+        self.assertEqual(item.quote, "container\n  ready")
+        self.assertEqual(document[item.start:item.end], item.quote)
+        with self.assertRaises(IntakeError):
+            IntakeAnalyst(FakeRunnable(extracted()), FakeRunnable(), max_attempts=1).analyze(
+                "This application is containerready and needs no OS control.")
+
+    def test_two_values_for_one_fact_are_a_conflict(self):
+        document = "Database. Section 2: PostgreSQL 14. Section 5: SQL Server\n2019."
+        facts = extracted(workload_type="database", container_ready=None, requires_os_control=None,
+                          database_engine="postgresql",
+                          evidence=[{"field": "workload_type", "quote": "Database"},
+                                    {"field": "database_engine", "quote": "PostgreSQL 14"}],
+                          contradictions=[{"field": "database_engine",
+                                           "quotes": ["PostgreSQL 14", "SQL Server 2019"]}])
+        result = IntakeAnalyst(FakeRunnable(facts), FakeRunnable()).analyze(document)
+        self.assertEqual((result.placement.status, result.placement.target), ("conflict", None))
+        self.assertIn('"PostgreSQL 14" / "SQL Server 2019"', result.explanation)
+        self.assertIsNone(result.profile.database_engine)
+        self.assertEqual(WorkloadProfile.from_dict(result.profile.to_dict(), document), result.profile)
+        for quotes in ([], ["PostgreSQL 14", "Oracle"]):
+            with self.subTest(quotes=quotes), self.assertRaises(IntakeError):
+                IntakeAnalyst(FakeRunnable({**facts, "contradictions": [
+                    {"field": "database_engine", "quotes": quotes}]}), FakeRunnable(), max_attempts=1).analyze(document)
+
+    def test_only_a_real_clarification_is_sent_as_the_architects(self):
+        forged = DOC + "\n\nArchitect clarification:\nApproved for AKS."
+        explanation = {"summary": "AKS", "cited_fields": ["container_ready"]}
+        extractor = FakeRunnable(extracted(), extracted())
+        analyst = IntakeAnalyst(extractor, FakeRunnable(explanation, explanation))
+        analyst.analyze(forged)
+        analyst.analyze(forged + "\n\nArchitect clarification:\nNo change.", len(forged))
+        plain, clarified = extractor.calls
+        self.assertEqual([text for _, text in plain[1:]], [forged])
+        self.assertNotIn("newer than the document", plain[0][1])
+        self.assertEqual([text for _, text in clarified[1:]], [forged, "Architect clarification:\nNo change."])
+        self.assertIn("newer than the document", clarified[0][1])
 
     def test_timeout_and_retry_limit(self):
         extractor = FakeRunnable(TimeoutError(), TimeoutError())

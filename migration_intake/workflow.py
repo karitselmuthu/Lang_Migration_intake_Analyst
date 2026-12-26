@@ -19,7 +19,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
-from .langchain_step import AnalystResult, MAX_DOCUMENT_CHARS
+from .langchain_step import AnalystResult, IntakeError, MAX_DOCUMENT_CHARS
 from .langfuse_step import langfuse_handler
 from .tracing import private_trace_scope
 
@@ -32,12 +32,13 @@ class WorkflowError(ValueError):
 
 
 class Analyst(Protocol):
-    def analyze(self, document: str) -> AnalystResult: ...
+    def analyze(self, document: str, clarified_from: int | None = None) -> AnalystResult: ...
 
 
 class RunState(TypedDict, total=False):
     run_id: str
     document: str
+    original_length: int
     clarification_count: int
     profile: dict[str, Any]
     placement: dict[str, Any]
@@ -176,7 +177,9 @@ class MigrationWorkflow:
         return builder.compile(checkpointer=self.checkpointer)
 
     def _analyze(self, state: RunState) -> RunState:
-        result = self.analyst.analyze(state["document"])
+        # Runs saved before original_length existed keep their earlier behaviour.
+        clarified = state["clarification_count"] > 0 and "original_length" in state
+        result = self.analyst.analyze(state["document"], *([state["original_length"]] if clarified else []))
         return {
             "profile": result.profile.to_dict(),
             "placement": {
@@ -317,7 +320,8 @@ class MigrationWorkflow:
             self.conn.commit()
             try:
                 with private_trace_scope():
-                    self.graph.invoke({"run_id": run_id, "document": document, "clarification_count": 0},
+                    self.graph.invoke({"run_id": run_id, "document": document,
+                                       "original_length": len(document), "clarification_count": 0},
                                       config=self._invoke_config(run_id))
                 status = self._pending_status(run_id)
                 self.conn.execute("UPDATE runs SET status = ? WHERE run_id = ?", (status, run_id))
@@ -328,6 +332,15 @@ class MigrationWorkflow:
             finally:
                 self._seal()
             return self._status_unlocked(run_id)
+
+    def _reopen_question(self, run_id: str, before: dict[str, Any]) -> None:
+        """Return a run to the question it was waiting on, so a failed model call costs no attempt."""
+        config = self._config(run_id)
+        # The question came from the architect or from the rules; pick the node that leads back to it.
+        source = "approval" if before.get("requested_question") else "analyze"
+        self.graph.update_state(config, {key: before[key] for key in ("document", "clarification_count")}
+                                | {"requested_question": before.get("requested_question", "")}, as_node=source)
+        self.graph.invoke(None, config=config)
 
     def _pending_status(self, run_id: str) -> str:
         snapshot = self.graph.get_state(self._config(run_id))
@@ -383,6 +396,12 @@ class MigrationWorkflow:
                 self.conn.execute("UPDATE runs SET status = ? WHERE run_id = ?",
                                   (self._pending_status(run_id), run_id))
             except Exception as exc:
+                if status == "waiting_information" and isinstance(exc, IntakeError):
+                    with private_trace_scope():
+                        self._reopen_question(run_id, state)
+                    self.conn.execute("UPDATE runs SET status = ? WHERE run_id = ?",
+                                      (self._pending_status(run_id), run_id))
+                    raise
                 self.conn.execute("UPDATE runs SET status = 'failed', error = ? WHERE run_id = ?",
                                   (type(exc).__name__, run_id))
                 raise

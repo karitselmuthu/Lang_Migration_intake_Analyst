@@ -20,6 +20,10 @@ class Placement:
 
 def recommend(profile: WorkloadProfile) -> Placement:
     profile.validate()
+    if profile.contradictions:
+        return Placement("conflict", None, None, conflicts=tuple(
+            f"{name} has different values: " + " / ".join(f'"{" ".join(quote.split())}"' for quote in quotes)
+            for name, quotes in profile.contradictions.items()))
     if profile.workload_type is None:
         return Placement("needs_information", None, None, ("workload_type",))
 

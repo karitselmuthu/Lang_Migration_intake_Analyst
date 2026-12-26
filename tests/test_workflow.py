@@ -4,14 +4,14 @@ import stat
 import tempfile
 import unittest
 
-from migration_intake.langchain_step import AnalystResult
+from migration_intake.langchain_step import AnalystResult, IntakeError
 from migration_intake.placement import recommend
 from migration_intake.schema import WorkloadProfile
 from migration_intake.workflow import MAX_CLARIFICATIONS, MigrationWorkflow, WorkflowError
 
 
 class FakeAnalyst:
-    def analyze(self, document):
+    def analyze(self, document, clarified_from=None):
         if "SQL Server conflict" in document:
             profile = WorkloadProfile(workload_type="application", database_engine="sql_server")
         elif "other engine" in document:
@@ -99,6 +99,41 @@ class WorkflowTests(unittest.TestCase):
             self.assertIsNone(result["decision"])
             with self.assertRaises(WorkflowError):
                 workflow.resume(run_id, {"action": "approve"})
+
+    def test_model_failure_while_answering_can_be_retried(self):
+        class Flaky(FakeAnalyst):
+            fail = False
+            seen = []
+
+            def analyze(self, document, clarified_from=None):
+                self.seen.append((document, clarified_from))
+                if self.fail:
+                    raise IntakeError("simulated outage")
+                return super().analyze(document)
+
+        cases = (("database engine unknown", None, "waiting_approval"),
+                 ("application container ready no OS control",
+                  {"action": "request_information", "question": "Who owns it?"}, "waiting_approval"))
+        for number, (document, first, final) in enumerate(cases):
+            with self.subTest(document=document):
+                analyst = Flaky()
+                state = Path(self.temp.name) / f"retry-{number}"
+                with MigrationWorkflow(state, analyst) as workflow:
+                    run_id = workflow.start(document)["run_id"]
+                    if first:
+                        workflow.resume(run_id, first)
+                    before = workflow.status(run_id)
+                    analyst.fail = True
+                    for _ in range(MAX_CLARIFICATIONS + 1):  # failures must not use up attempts
+                        with self.assertRaises(IntakeError):
+                            workflow.resume(run_id, {"information": "Engine: PostgreSQL"})
+                        self.assertEqual(workflow.status(run_id), before)
+                analyst.fail = False
+                with MigrationWorkflow(state, analyst) as workflow:
+                    self.assertEqual(workflow.resume(run_id, {"information": "Engine: PostgreSQL"})["status"], final)
+                    sent, clarified_from = analyst.seen[-1]
+                    self.assertEqual(sent[:clarified_from], document)
+                    self.assertEqual(sent.count("Engine: PostgreSQL"), 1)
 
     def test_unknown_run_and_invalid_action(self):
         with self.workflow() as workflow:

@@ -13,14 +13,14 @@ class LazyAnalyst:
         self._analyst = None
         self.extractor = extractor
 
-    def analyze(self, document):
+    def analyze(self, document, *clarified_from):
         if self._analyst is None:
             if self.extractor == "langextract":
                 from migration_intake.langextract_step import openai_langextract_analyst
                 self._analyst = openai_langextract_analyst(trace_langfuse=False)
             else:
                 self._analyst = openai_analyst(trace_langfuse=False)
-        return self._analyst.analyze(document)
+        return self._analyst.analyze(document, *clarified_from)
 
 
 def main() -> None:

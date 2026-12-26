@@ -30,3 +30,12 @@ On six new, subtly contradictory documents run five times each, the old prompt g
 - An application or cache that merely mentions another system's database can still be flagged as a conflict. The old prompt did this too. It causes an extra question, not a wrong target.
 - The new test documents and repeat counts came from session scripts that are not saved in this repository.
 - The Langfuse and LangExtract comparisons used the old prompt, so they are not directly comparable with the final run.
+
+## Follow-up: two values for one fact
+
+Added later on 2026-12-26, after the results above. A form could name two database engines while the model reported only one, giving a confident target. The model now lists such facts under `contradictions` with quotes, the code checks each quote and raises a conflict, and facts about other systems are left out. An architect's answer is sent to the model as a separate message, so text in a form that imitates a clarification has no authority.
+
+- Tuning: [10 of 10](tuning-langchain-2026-12-26-contradictions.json) on fields, statuses, and targets.
+- 28 synthetic documents, four runs each: 111 of 112 correct. The one miss stopped with an error. These documents were used to develop the wording, so this is not an unbiased score. They include the false conflicts listed under Limits, which passed.
+- No held-back set has been run with this wording. `data/holdback-v2.jsonl` remains unused.
+- The optional LangExtract adapter does not have the contradiction or separate-message changes.

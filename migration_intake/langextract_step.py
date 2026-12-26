@@ -81,7 +81,8 @@ class LangExtractAnalyst(IntakeAnalyst):
         super().__init__(extractor=None, explainer=explainer)
         self.langextract = extract
 
-    def _extract(self, document: str) -> WorkloadProfile:
+    def _extract(self, document: str, clarified_from: int | None = None) -> WorkloadProfile:
+        # ponytail: LangExtract takes one text, so clarifications stay inline; split them if this becomes the default.
         if not isinstance(document, str) or not document.strip() or len(document) > MAX_DOCUMENT_CHARS:
             raise IntakeError("intake document is empty or too long")
         try:
