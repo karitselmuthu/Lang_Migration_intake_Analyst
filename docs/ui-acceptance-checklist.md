@@ -87,7 +87,7 @@ A person new to the project completed the review without coaching, as confirmed 
 
 The saved messages show two things to improve:
 
-- An empty message was submitted before approval. It returned `Expecting value: line 1 column 1 (char 0)`, which does not say what to do. The reviewer then sent the approval command successfully.
+- An empty message was submitted before approval. It returned `Expecting value: line 1 column 1 (char 0)`, which does not say what to do. The reviewer then sent the approval command successfully. Fixed after the review: empty or non-command messages now say that nothing was sent and which command to submit.
 - The clarification used this page's example text, not the command suggested in the reply.
 
 The reviewer's comments and whether they used only the keyboard were not recorded. The keyboard check above was a separate run.

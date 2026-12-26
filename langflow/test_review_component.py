@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from review_component import render_review
+from review_component import IntakeReviewComponent, render_review
 
 
 class ReviewDisplayTests(unittest.TestCase):
@@ -31,6 +31,15 @@ class ReviewDisplayTests(unittest.TestCase):
         text = render_review({"error": "Local intake API is unavailable"})
         self.assertIn("Status: error", text)
         self.assertIn("Next step:", text)
+
+    def test_unreadable_command_says_what_to_submit(self):
+        for command, problem in (("", "The message was empty"), (" \n", "The message was empty"),
+                                 ("yes", "The message is not a valid command")):
+            with self.subTest(command=command):
+                text = IntakeReviewComponent(command=command).review().text
+                self.assertIn(problem, text)
+                self.assertIn("Next step: Copy the full command", text)
+                self.assertNotIn("Expecting value", text)
 
     def test_source_text_does_not_become_math(self):
         text = render_review({"error": "Oracle (19c) [prod] costs $$5$$"})

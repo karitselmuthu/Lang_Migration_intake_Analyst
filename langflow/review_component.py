@@ -58,7 +58,7 @@ def render_review(result: dict) -> str:
             status_lines.append(f"Decision reason: {safe(decision['reason'])}")
     if result.get("error"):
         status_lines.append(f"Error: {safe(result['error'])}")
-        status_lines.append("Next step: Check the local API and request, then retry.")
+        status_lines.append("Next step: " + safe(result.get("next_step") or "Check the local API and request, then retry."))
     next_step = ""
     responses = {
         "waiting_information": ("replace YOUR ANSWER, then submit this command",
@@ -92,7 +92,15 @@ class IntakeReviewComponent(Component):
 
     def review(self) -> Message:
         try:
-            command = json.loads(self.command)
+            command = json.loads(self.command or "")
+        except json.JSONDecodeError:
+            problem = "The message is not a valid command" if (self.command or "").strip() else "The message was empty"
+            return Message(text=render_review({
+                "error": f"{problem}. Nothing was sent, so any review in progress is unchanged.",
+                "next_step": "Copy the full command from the last reply that shows one, from { to }, and submit it. "
+                             'To begin a review, submit {"action": "start", "document": "YOUR INTAKE TEXT"}',
+            }))
+        try:
             if not isinstance(command, dict):
                 raise ValueError("command must be a JSON object")
             action = command.get("action")
