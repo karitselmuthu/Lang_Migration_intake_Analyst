@@ -9,6 +9,14 @@ Target = Literal["AKS", "VM", "Azure SQL", "PostgreSQL", "Azure Redis"]
 Status = Literal["ready", "needs_information", "conflict", "unsupported"]
 
 
+# Facts that do not apply to each workload type. Stating one raises a conflict.
+MISFITS = {
+    "application": ("database_engine", "cache_engine"),
+    "database": ("container_ready", "requires_os_control", "cache_engine"),
+    "cache": ("container_ready", "requires_os_control", "database_engine"),
+}
+
+
 @dataclass(frozen=True)
 class Placement:
     status: Status

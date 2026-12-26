@@ -1,0 +1,97 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "cases": 10,
+  "valid_profiles": 10,
+  "results": [
+    {
+      "id": "T01",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "AKS",
+      "actual_target": "AKS"
+    },
+    {
+      "id": "T02",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM"
+    },
+    {
+      "id": "T03",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM"
+    },
+    {
+      "id": "T04",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure SQL",
+      "actual_target": "Azure SQL"
+    },
+    {
+      "id": "T05",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "PostgreSQL",
+      "actual_target": "PostgreSQL"
+    },
+    {
+      "id": "T06",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "Azure Redis",
+      "actual_target": "Azure Redis"
+    },
+    {
+      "id": "T07",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null
+    },
+    {
+      "id": "T08",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null
+    },
+    {
+      "id": "T09",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "needs_information",
+      "actual_status": "needs_information",
+      "expected_target": null,
+      "actual_target": null
+    },
+    {
+      "id": "T10",
+      "valid_profile": true,
+      "field_misses": {},
+      "expected_status": "ready",
+      "actual_status": "ready",
+      "expected_target": "VM",
+      "actual_target": "VM"
+    }
+  ]
+}

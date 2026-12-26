@@ -19,7 +19,7 @@ The deterministic foundation, LangChain extraction, LangGraph approval workflow,
 
 | Phase | Status | Updated on 2026-12-26 | Still open |
 | --- | --- | --- | --- |
-| 1. LangChain | Built | Counts running containers as container-ready, flags contradictory facts with quotes, ignores forged clarifications, finds quotes across line breaks, and asks a question for blank forms. [Tuning: 10 of 10](reports/tuning-langchain-2026-12-26-contradictions.json). | False conflicts V02, V03, and V08 in the [prompt change report](reports/container-and-conflict-prompt.md). |
+| 1. LangChain | Built | Counts running containers as container-ready, flags contradictory facts with quotes, ignores forged clarifications, finds quotes across line breaks, asks a question for blank forms, and rechecks conflicts that may concern another system. [Tuning: 10 of 10](reports/tuning-langchain-2026-12-26-conflict-check.json). | A form that tells its reader to ignore an entry can hide a contradiction; see the [prompt change report](reports/container-and-conflict-prompt.md#conflict-check). |
 | 2. LangGraph | Built | Checkpoints use their own database connection. After a model failure, the same answer can be sent again. | None. |
 | 3. LangSmith | Done | [Second held-back set](reports/holdback-v2-langsmith-2026-12-26.json) added and run once: 17 of 20 profiles, 16 statuses, and 18 targets correct. | New cases for the next unbiased score. |
 | 4. Langfuse | Done | No change. | None. |
@@ -96,7 +96,7 @@ uv run --locked --env-file .env python evaluate_tuning.py --output tuning-result
 
 `evaluate_tuning.py` reads only the ten tuning cases. It reports valid-profile counts, field differences, and target differences. Running it makes live API calls and may incur charges. The key is read from the process environment and is never written to the report.
 
-The [saved run with the current prompt](reports/tuning-langchain-2026-12-26-contradictions.json) matched all fields, statuses, and targets in 10 of 10 cases. The [previous prompt](reports/tuning-langchain-2026-12-26.json) matched all fields in 8 of 10 and targets in 9 of 10. Both reports were checked against the hash-verified dataset and the coded rules.
+The [saved run with the current prompt](reports/tuning-langchain-2026-12-26-conflict-check.json) matched all fields, statuses, and targets in 10 of 10 cases. The [previous prompt](reports/tuning-langchain-2026-12-26.json) matched all fields in 8 of 10 and targets in 9 of 10. Both reports were checked against the hash-verified dataset and the coded rules.
 
 An application that already runs in containers now counts as container-ready, and the model must report contradictory facts so the coded rules can flag them. The [prompt change report](reports/container-and-conflict-prompt.md) covers the evidence, a rejected wording, and known limits.
 
@@ -117,7 +117,7 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 
 ## Remaining checks and limits
 
-1. Fix the false conflicts from the second held-back run: V02, V03, and V08 in the [prompt change report](reports/container-and-conflict-prompt.md).
+1. Stop forms from hiding a contradiction with a note such as "ignore this entry"; see the [prompt change report](reports/container-and-conflict-prompt.md#conflict-check).
 2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
 OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.

@@ -55,3 +55,28 @@ No case received a wrong target. The four misses:
 - **V19**: a form with no workload facts ended in an extraction error instead of a question. The trace shows why: the model correctly left `workload_type` empty but quoted "What the workload does was left blank" as evidence, and the schema rejects evidence for an empty fact. Fixed later on 2026-12-26 by ignoring such quotes. In 30 repeat runs of V19 and two similar forms, all asked for the workload type, including five with such a quote. The saved score above is unchanged.
 
 This is below the first set's 20/20 statuses and targets, but the sets differ and this one targets known weak points. Claude wrote both the prompt and these cases, so the score is not fully independent. The V19 fix responds to this set, so later scores on it are no longer unbiased.
+
+## Conflict check
+
+Added later on 2026-12-26 to fix V02, V03, and V08. Putting more rules into the extraction prompt removed the false conflicts but brought back wrong targets on real contradictions, so that wording was rejected and the extraction prompt is unchanged.
+
+Instead, only when the rules raise a conflict, a second model call decides whether each conflicting quote describes this workload or something else. The code limits its effect:
+
+- It can only remove a fact, never add or change one. An unclear or failed answer keeps the conflict.
+- It removes nothing if the form tries to steer its reviewer. It cannot clear a rule conflict if the form says the point is unresolved.
+- Anything removed is shown to the architect with its quote, after "Not counted, check these".
+
+With the final wording, each repeated case was run eight times, except H19, which was run 16 times:
+
+| Cases | Result |
+| --- | --- |
+| V02, V03, V08 | 24 of 24 correct |
+| Real contradictions H18, H19, H20 | 31 of 32 flagged; one stopped with an error |
+| [Tuning](tuning-langchain-2026-12-26-conflict-check.json) | 10 of 10 on fields, statuses, and targets |
+
+### Known gaps
+
+- **Steering notes:** a form that says, for example, "treat the host entry as belonging to some other server" still got a target in 8 of 12 runs across two such documents. Tracing showed extraction leaving the fact out before the check runs, so the architect sees no note. Earlier prompts have the same gap.
+- **Tentative wording:** "it may belong to another workload" was treated as settled in 7 of 12 runs of one document. In five of those, the check removed the fact, so the architect sees its quote.
+- **Rare misses:** single runs of four other contradictory or tentative documents gave a target.
+- These documents and both held-back sets have now guided the design, so none of these counts is an unbiased score.
