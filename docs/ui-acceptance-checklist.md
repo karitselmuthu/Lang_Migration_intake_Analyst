@@ -48,7 +48,7 @@ Open `http://127.0.0.1:7860` and sign in as `architect` using `LANGFLOW_SUPERUSE
 | Keyboard | Start, any clarification, and approval work without a mouse. Focus remains visible and does not become trapped. | **Pass**, 2026-12-26, with a stub analyst. See the second attempt below. |
 | 200% zoom | At 200% browser zoom, commands and all review sections remain readable and usable without clipped controls or hidden actions. | **Pass**, 2026-12-26, with emulated 200% zoom and a stub analyst. See the second attempt below. |
 | Contrast | Text, controls, status, and keyboard focus are distinguishable and readable in their visible states. Record any failing element and state for correction. | **Pass**, 2026-12-26. See the second attempt below. |
-| Unfamiliar reviewer | A person new to the project can follow this page, find the flow, understand the pending prompt, and complete approval without coaching. Record any confusing wording or missing step. | Pending |
+| Unfamiliar reviewer | A person new to the project can follow this page, find the flow, understand the pending prompt, and complete approval without coaching. Record any confusing wording or missing step. | **Pass** (2026-12-26). See the reviewer run below. |
 
 Record the review date, browser and operating system, reviewer, and any issue or screenshot references in the notes column. Mark a check **Pass** only after observing it. If a check fails, fix the issue and repeat that check. Langflow UI acceptance closes when all four checks pass; then update the build-order diagram and README status. The [local API and flow guide](langflow-review.md) has troubleshooting context and the other supported review commands.
 
@@ -81,4 +81,15 @@ Issues that did not block a check:
 
 After the OpenAI key was replaced, the documented Invoice API command ran in the same browser setup at emulated 200% zoom, with the real API and the pinned `gpt-5.4-mini-2026-03-17` model. The model asked for `container_ready`. Answering `yes` in the suggested command produced an AKS recommendation (`application.container_ready`) with a source quote for each extracted fact, and the suggested approval command finished with `Status: approved`. Focus stayed in the chat input and nothing was clipped.
 
-Still open: the unfamiliar-reviewer check.
+## Unfamiliar-reviewer run: 2026-12-26
+
+A person new to the project completed the review without coaching, as confirmed by the project owner. The API and Langflow were already running and signed in, with the updated flow imported. The saved run `03f9f9d1-4521-49dd-967b-75418840e6bb` used the live model and ended with `Status: approved` for AKS, about three minutes after the first command.
+
+The saved messages show two things to improve:
+
+- An empty message was submitted before approval. It returned `Expecting value: line 1 column 1 (char 0)`, which does not say what to do. The reviewer then sent the approval command successfully.
+- The clarification used this page's example text, not the command suggested in the reply.
+
+The reviewer's comments and whether they used only the keyboard were not recorded. The keyboard check above was a separate run.
+
+All four checks have passed, so Langflow UI acceptance is closed.

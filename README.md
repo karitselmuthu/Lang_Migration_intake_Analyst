@@ -9,17 +9,17 @@
 
 An evidence-led, local migration intake assistant. The intended workflow extracts facts from a synthetic workload document, asks for missing facts, applies coded placement rules, explains the recommendation, and waits for an architect to approve or override it. It never creates Azure resources.
 
-## Current build: Langflow browser run verified; UI acceptance pending
+## Current build: Langflow UI acceptance passed
 
-The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, zoom, contrast, and an unfamiliar reviewer’s usability pass remain open. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets, but its saved run is not in this repository and has not been independently verified here.
+The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets, but its saved run is not in this repository and has not been independently verified here.
 
 ## Build order
 
-![Six-phase build order: first four complete, Langflow built with live review passed and UI acceptance open, LangExtract evaluated below baseline with LangChain kept as default](docs/migration-intake-build-order.svg)
+![Six-phase build order: first four complete, Langflow built with live review and UI acceptance passed, LangExtract evaluated below baseline with LangChain kept as default](docs/migration-intake-build-order.svg)
 
 | Phase | Current result | Still needed to close it |
 | --- | --- | --- |
-| Langflow | Built; authenticated browser review completed clarification and approval. | Complete the [UI acceptance checklist](docs/ui-acceptance-checklist.md): keyboard-only approval, 200% zoom, contrast, and an unfamiliar reviewer. |
+| Langflow | Built; live browser review and all four [UI acceptance checks](docs/ui-acceptance-checklist.md) passed. | None for this phase. |
 | LangExtract | Evaluated on 20 held-back cases; kept as an optional adapter because it scored below LangChain. | Nothing for the extraction comparison; the keep/drop decision is recorded. |
 
 The [editable build-order diagram](docs/migration-intake-build-order.html) shows implementation order, not a runtime chain. LangSmith's frozen baseline, the [Langfuse comparison](reports/langsmith-vs-langfuse.md), and the [LangExtract decision](reports/langextract-decision.md) are recorded. The local API supplies the Langflow review flow.
@@ -110,10 +110,9 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 ## Remaining checks and limits
 
 1. Save and independently verify the live LangChain tuning report with the pinned model.
-2. Verify Langflow keyboard-only approval, contrast, 200% zoom, and usability with an unfamiliar reviewer.
-3. Complete dependency security checks in both pinned environments.
+2. Complete dependency security checks in both pinned environments.
 
-OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan or branch coverage measurement is claimed at this stage. API contract and Langflow runtime checks have run; the browser UI checks above remain open.
+OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No dependency security scan or branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.
 
 ## LangSmith held-back evaluation
 
@@ -154,7 +153,7 @@ The local result is ignored by Git. The command authenticates with Langfuse befo
 
 ## Local API and Langflow review
 
-The authenticated localhost API can start a run, read its saved status, and resume clarification or architect approval. The [Langflow setup and verification guide](docs/langflow-review.md) covers the separate pinned 1.14.1 environment and the [exported review flow](langflow/migration-intake-review.json). The flow calls only the local API; it does not select a target. A disposable runtime smoke test completed start → status → approve, the export passed `lfx validate`, and an authenticated browser run completed synthetic clarification and approval. Keyboard, zoom, contrast, and usability checks remain open.
+The authenticated localhost API can start a run, read its saved status, and resume clarification or architect approval. The [Langflow setup and verification guide](docs/langflow-review.md) covers the separate pinned 1.14.1 environment and the [exported review flow](langflow/migration-intake-review.json). The flow calls only the local API; it does not select a target. A disposable runtime smoke test completed start → status → approve, the export passed `lfx validate`, and an authenticated browser run completed synthetic clarification and approval. The [UI acceptance checks](docs/ui-acceptance-checklist.md) for keyboard use, zoom, contrast, and usability passed.
 
 ## LangExtract held-back evaluation
 
