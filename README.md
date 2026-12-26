@@ -11,7 +11,7 @@ An evidence-led, local migration intake assistant. The intended workflow extract
 
 ## Current build: Langflow UI acceptance passed
 
-The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. A tuning report was summarized as 10 of 10 valid profiles with matching expected fields and targets, but its saved run is not in this repository and has not been independently verified here.
+The deterministic foundation, LangChain extraction, LangGraph approval workflow, LangSmith baseline, and Langfuse comparison are implemented. The authenticated local API and exported Langflow review flow passed a runtime run and an authenticated browser run through clarification and approval. Keyboard-only use, 200% zoom, contrast, and an unfamiliar reviewer’s uncoached run all passed on 2026-12-26. LangExtract was evaluated on the same frozen 20 cases and scored below the baseline, so LangChain remains the default extractor. The saved [tuning run](reports/tuning-langchain-2026-12-26.json) returned 10 of 10 valid profiles, 8 of 10 with all fields matching, and 9 of 10 matching targets. It replaces an earlier 10 of 10 summary whose run was not saved.
 
 ## Build order
 
@@ -92,6 +92,13 @@ uv run --locked --env-file .env python evaluate_tuning.py --output tuning-result
 
 `evaluate_tuning.py` reads only the ten tuning cases. It reports valid-profile counts, field differences, and target differences. Running it makes live API calls and may incur charges. The key is read from the process environment and is never written to the report.
 
+The [saved run from 2026-12-26](reports/tuning-langchain-2026-12-26.json) is a single run with the pinned model. A separate check against the hash-verified dataset and the coded rules confirmed these totals: 10 of 10 valid profiles, 8 of 10 with all fields matching, 9 of 10 matching statuses, and 9 of 10 matching targets. Both misses returned `null` where the label expects `container_ready=true`:
+
+- **T01**, "Linux containers are already deployed": the run asked for more information instead of recommending AKS.
+- **T07**, "Runs in containers": the status and target still matched.
+
+The extraction instruction says not to infer container readiness from a mere mention of containers, so these labels and the instruction pull in different directions. H07 in the [held-back baseline](reports/langsmith-baseline.md) has the same ambiguity. No prompt, rule, or label was changed after this run.
+
 ## Durable approval workflow
 
 Each command below opens the same local SQLite state directory and closes it after the command. File permissions block other OS users from reading the directory, database, signing key, and integrity signature. Changed database bytes are rejected on reopen. Only one process may open the state directory at a time. The signature detects accidental edits; it is not a defense against an attacker running as the same user.
@@ -109,7 +116,7 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 
 ## Remaining checks and limits
 
-1. Save and independently verify the live LangChain tuning report with the pinned model.
+1. Decide how `container_ready` should treat documents that describe running containers (tuning cases T01 and T07), then align the extraction instruction and tuning labels.
 2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
 OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.

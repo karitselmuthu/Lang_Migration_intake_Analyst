@@ -52,7 +52,7 @@ Open `http://127.0.0.1:7860` and sign in as `architect` using `LANGFLOW_SUPERUSE
 
 Record the review date, browser and operating system, reviewer, and any issue or screenshot references in the notes column. Mark a check **Pass** only after observing it. If a check fails, fix the issue and repeat that check. Langflow UI acceptance closes when all four checks pass; then update the build-order diagram and README status. The [local API and flow guide](langflow-review.md) has troubleshooting context and the other supported review commands.
 
-The saved LangChain tuning run still needs independent verification, and the open [dependency scan findings](../README.md#dependency-scan-2026-12-26) are tracked separately.
+The LangChain [tuning results](../README.md#langchain-extraction) and the open [dependency scan findings](../README.md#dependency-scan-2026-12-26) are tracked separately.
 
 ## Review attempt: 2026-12-26
 
