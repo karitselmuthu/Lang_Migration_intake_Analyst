@@ -84,7 +84,7 @@ class PlacementTests(unittest.TestCase):
     def test_fixed_dataset_is_complete_and_consistent(self):
         ids = []
         manifest = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))
-        for name, count in (("tuning", 10), ("holdback", 20)):
+        for name, count in (("tuning", 10), ("holdback", 20), ("holdback-v2", 20)):
             source = (ROOT / "data" / f"{name}.jsonl").read_bytes()
             self.assertEqual(hashlib.sha256(source).hexdigest(), manifest[name]["sha256"])
             self.assertEqual(manifest[name]["count"], count)
@@ -98,7 +98,7 @@ class PlacementTests(unittest.TestCase):
                 decision = recommend(profile)
                 self.assertEqual((decision.status, decision.target),
                                  (item["expected_status"], item["expected_target"]), item["id"])
-        self.assertEqual(len(set(ids)), 30)
+        self.assertEqual(len(set(ids)), 50)
 
 
 if __name__ == "__main__":

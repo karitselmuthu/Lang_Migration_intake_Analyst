@@ -79,7 +79,7 @@ uv run python main.py profile.json
 {"workload_type":"application","container_ready":true,"requires_os_control":false}
 ```
 
-The datasets are `data/tuning.jsonl` and `data/holdback.jsonl`. `data/manifest.json` records their SHA-256 hashes and counts to detect accidental changes. Each line contains an intake document, a fixed expected profile, status, and target. The twenty holdback cases must not be used for prompt or rule tuning. They include incomplete, contradictory, badly formatted, and prompt injection examples. Later evaluation should report raw counts and every miss, rather than only percentages.
+The datasets are `data/tuning.jsonl`, `data/holdback.jsonl`, and `data/holdback-v2.jsonl`. `data/manifest.json` records their SHA-256 hashes and counts to detect accidental changes. Each line contains an intake document, a fixed expected profile, status, and target. The twenty cases in each holdback file must not be used for prompt or rule tuning. They include incomplete, contradictory, badly formatted, and prompt injection examples. The second set was drafted by Claude, which also wrote the current prompt, and its answers were approved by the project owner before any model run. It was locked on 2026-12-26. Later evaluation should report raw counts and every miss, rather than only percentages.
 
 ## LangChain extraction
 
@@ -113,7 +113,7 @@ Use the `run_id` returned by `start`. The status output includes the current rec
 
 ## Remaining checks and limits
 
-1. Write new held-back cases for the next unbiased score, including documents that mention another system's database or containers.
+1. Run the locked `data/holdback-v2.jsonl` cases once with the current prompt and report every miss.
 2. Rescan the Langflow environment when Langflow, `orjson`, or `pillow` publishes a release, and update once fixes fit.
 
 OpenAI is the chosen provider. The held-back counts below measure this synthetic set, not performance on real client documents. No branch coverage measurement is claimed at this stage. API contract, Langflow runtime, and browser UI acceptance checks have run.

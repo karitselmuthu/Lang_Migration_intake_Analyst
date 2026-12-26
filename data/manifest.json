@@ -1,4 +1,5 @@
 {
   "tuning": {"file": "tuning.jsonl", "count": 10, "sha256": "3cbac32c91f105bbc8dd118f03e13a8c54fc4bc06738a1e9d8d5d6d737a924d2"},
-  "holdback": {"file": "holdback.jsonl", "count": 20, "sha256": "972f67521a1d8560b71ae28bf8e47fdae9ce7d9cd2ac77cecdd4135e6454c0a9"}
+  "holdback": {"file": "holdback.jsonl", "count": 20, "sha256": "972f67521a1d8560b71ae28bf8e47fdae9ce7d9cd2ac77cecdd4135e6454c0a9"},
+  "holdback-v2": {"file": "holdback-v2.jsonl", "count": 20, "sha256": "9a13c0884727c3cd8d0ad4a6e8792167fbb8c928a3c11e25bd0e67806ecf54bc"}
 }
