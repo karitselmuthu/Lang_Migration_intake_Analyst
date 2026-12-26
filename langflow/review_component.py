@@ -18,7 +18,8 @@ def render_review(result: dict) -> str:
     """Present the API result in the review order, with source text kept inert."""
     def safe(value: object) -> str:
         text = str(value).replace("<", "\\u003c").replace(">", "\\u003e").replace("\n", " ")
-        for character in ("\\", "`", "*", "_", "[", "]", "(", ")", "#", "!", "|"):
+        # Langflow reads \( \) and \[ \] as math. Escaping only "]" still disables links and images.
+        for character in ("\\", "`", "*", "_", "]", "#", "!", "|", "$"):
             text = text.replace(character, "\\" + character)
         return text
 
@@ -58,12 +59,23 @@ def render_review(result: dict) -> str:
     if result.get("error"):
         status_lines.append(f"Error: {safe(result['error'])}")
         status_lines.append("Next step: Check the local API and request, then retry.")
+    next_step = ""
+    responses = {
+        "waiting_information": ("replace YOUR ANSWER, then submit this command",
+                                {"information": "; ".join(f"{name}: YOUR ANSWER" for name in missing) or "YOUR ANSWER"}),
+        "waiting_approval": ("to approve, submit this command", {"action": "approve"}),
+    }
+    if result.get("run_id") and result.get("status") in responses:
+        instruction, response = responses[result["status"]]
+        command = json.dumps({"action": "resume", "run_id": result["run_id"], "response": response})
+        # Inline code wraps at 200% zoom. Langflow's fenced blocks drop keyboard focus on their copy button.
+        next_step = f"\n\nNext step: {instruction}:\n\n`{command}`"
     sections = [
         "**Recommendation**\n\n" + f"Target: {safe(target or 'No target yet')}  \nRule: {safe(placement.get('rule_id') or 'None')}",
         "**Missing information**\n\n" + "  \n".join(missing_lines),
         "**Evidence**\n\n" + "\n".join(evidence_lines),
         "**Rejected alternatives**\n\nNot recorded by the coded rule engine.",
-        "**Review status**\n\n" + "  \n".join(status_lines),
+        "**Review status**\n\n" + "  \n".join(status_lines) + next_step,
     ]
     return "\n\n".join(sections)
 

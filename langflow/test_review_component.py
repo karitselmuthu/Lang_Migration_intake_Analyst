@@ -1,5 +1,6 @@
 """Review display order and inert rendering of untrusted source text."""
 
+import json
 import unittest
 
 from review_component import render_review
@@ -30,6 +31,25 @@ class ReviewDisplayTests(unittest.TestCase):
         text = render_review({"error": "Local intake API is unavailable"})
         self.assertIn("Status: error", text)
         self.assertIn("Next step:", text)
+
+    def test_source_text_does_not_become_math(self):
+        text = render_review({"error": "Oracle (19c) [prod] costs $$5$$"})
+        self.assertIn("Oracle (19c) [prod\\] costs \\$\\$5\\$\\$", text)
+        for delimiter in ("\\(", "\\)", "\\[", "$$"):
+            self.assertNotIn(delimiter, text)
+
+    def test_waiting_replies_show_next_command(self):
+        def command(result):
+            return json.loads(render_review(result).split("`")[1])
+
+        self.assertEqual(
+            command({"run_id": "example-run", "status": "waiting_information",
+                     "pending": {"required_fields": ["database_engine"]}}),
+            {"action": "resume", "run_id": "example-run",
+             "response": {"information": "database_engine: YOUR ANSWER"}})
+        self.assertEqual(command({"run_id": "example-run", "status": "waiting_approval"}),
+                         {"action": "resume", "run_id": "example-run", "response": {"action": "approve"}})
+        self.assertNotIn("`", render_review({"run_id": "example-run", "status": "approved"}))
 
 
 if __name__ == "__main__":
