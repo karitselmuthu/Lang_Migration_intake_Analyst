@@ -98,11 +98,17 @@ class MigrationWorkflow:
                 reason TEXT NOT NULL, FOREIGN KEY(run_id) REFERENCES runs(run_id)
             )""")
             self.conn.commit()
-            self.checkpointer = SqliteSaver(self.conn)
+            # LangGraph writes checkpoints from worker threads. Keep its transactions
+            # separate from the runs and decisions written by graph nodes.
+            self.checkpoint_conn = sqlite3.connect(self.db_path, check_same_thread=False)
+            self.checkpoint_conn.execute("PRAGMA synchronous=FULL")
+            self.checkpointer = SqliteSaver(self.checkpoint_conn)
             self.checkpointer.setup()
             self.graph = self._build_graph()
             self._seal()
         except BaseException:
+            if hasattr(self, "checkpoint_conn"):
+                self.checkpoint_conn.close()
             if hasattr(self, "conn"):
                 self.conn.close()
             fcntl.flock(self._lock_fd, fcntl.LOCK_UN)
@@ -112,9 +118,11 @@ class MigrationWorkflow:
     def close(self) -> None:
         try:
             self._verify()
+            self.checkpoint_conn.close()
             self.conn.close()
             self._write_signature()
         finally:
+            self.checkpoint_conn.close()
             self.conn.close()
             fcntl.flock(self._lock_fd, fcntl.LOCK_UN)
             os.close(self._lock_fd)

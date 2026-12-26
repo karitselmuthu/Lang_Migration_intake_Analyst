@@ -40,6 +40,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_missing_information_restart_approve_and_no_duplicate(self):
         with self.workflow() as workflow:
+            self.assertIsNot(workflow.conn, workflow.checkpointer.conn)
             started = workflow.start("database engine unknown")
             run_id = started["run_id"]
             self.assertEqual(started["status"], "waiting_information")
